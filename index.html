@@ -1071,7 +1071,7 @@ boot();
 // PWA JOS Mitra — khusus subdomain mitra.jasaorangsuruhan.my.id.
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./service-worker.js?v=jos-mitra-app-v8',{scope:'./'})
+    navigator.serviceWorker.register('./service-worker.js?v=jos-mitra-app-v9',{scope:'./'})
       .catch(error=>console.error('Service Worker JOS Mitra:',error));
   });
 }
@@ -1201,6 +1201,17 @@ if('serviceWorker' in navigator){
  async function start(session){
   const u=session?.user;if(!u||u.is_anonymous){uid=null;document.getElementById('josMitraManualBell')?.remove();document.getElementById('josMitraManualPanel')?.remove();if(poll)clearInterval(poll);return;}
   uid=u.id;ui();await load();if(poll)clearInterval(poll);poll=setInterval(()=>{if(!document.hidden)load();},45000);
+  if(window.__josMitraInboxChannel){try{ndb.removeChannel(window.__josMitraInboxChannel);}catch(e){}}
+  window.__josMitraInboxChannel=ndb.channel('jos-mitra-inbox-staging-'+uid)
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'jos_mitra_notifications',filter:'mitra_id=eq.'+uid},payload=>{
+    const row=payload?.new;if(!row||row.environment!=='staging'||row.source_app!=='JOS'||seen.has(row.id))return;
+    seen.add(row.id);load();
+    if('Notification' in window&&Notification.permission==='granted'&&!open){
+     const opts={body:row.body||'Ada pemberitahuan baru dari JOS.',tag:'jos-mitra-inbox-'+row.id,icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',vibrate:[250,120,250],requireInteraction:true};
+     if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>reg.showNotification(row.title||'Notifikasi JOS Mitra',opts)).catch(()=>{});
+     else try{new Notification(row.title||'Notifikasi JOS Mitra',opts);}catch(e){}
+    }
+   }).subscribe();
  }
  ui();
  ndb.auth.getSession().then(({data})=>start(data?.session||null)).catch(e=>console.warn(e));
