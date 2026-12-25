@@ -1186,7 +1186,7 @@ if('serviceWorker' in navigator){
   list.innerHTML=items.length?items.map(x=>{
    const expanded=selectedId===x.id;
    const image=x.image_url?'<img src="'+escN(x.image_url)+'" alt="Gambar '+escN(x.title)+'" loading="lazy" referrerpolicy="no-referrer">':'';
-   return '<article class="jos-mn-item '+(!x.is_read?'unread':'')+'" data-id="'+escN(x.id)+'" tabindex="0" role="button" aria-expanded="'+expanded+'"><strong>'+escN(x.title)+'</strong><p>'+escN(x.body)+'</p><small>'+escN(new Date(x.created_at).toLocaleString('id-ID'))+' · '+(x.is_read?'Sudah dibaca':'Belum dibaca')+' · '+(expanded?'Tutup detail':'Ketuk untuk melihat detail')+'</small>'+(expanded?'<div class="jos-mn-detail">'+image+'<div class="detail-label">ISI PESAN</div><div class="full-message">'+escN(x.body)+'</div></div>':'')+'</article>';
+   return '<article class="jos-mn-item '+(!x.is_read?'unread':'')+'" data-id="'+escN(x.id)+'" tabindex="0" role="button" aria-expanded="'+expanded+'"><strong>'+escN(x.title)+'</strong>'+(expanded?'<div class="jos-mn-detail">'+image+'<div class="detail-label">ISI PESAN</div><div class="full-message">'+escN(x.body)+'</div><small>'+escN(new Date(x.created_at).toLocaleString('id-ID'))+' · '+(x.is_read?'Sudah dibaca':'Belum dibaca')+'</small></div>':'')+'</article>';
   }).join(''):'<p style="text-align:center;color:#718579;padding:24px">Belum ada notifikasi.</p>';
   list.querySelectorAll('.jos-mn-item').forEach(el=>{
    const toggle=async()=>{const id=el.dataset.id;selectedId=selectedId===id?null:id;const item=items.find(x=>x.id===id);if(item&&!item.is_read)await markRead(id);else render();};
