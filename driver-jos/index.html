@@ -7,7 +7,7 @@
 <title>JOS Driver • Staging</title>
 <style>
 :root{--green:#16834b;--green2:#20a45f;--dark:#0b5d35;--pale:#e8f7ee;--ink:#183b2b;--muted:#718579;--line:#dceee3;--bg:#f4faf6;--red:#c43c42;--shadow:0 10px 28px rgba(16,105,57,.09)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}body{padding-bottom:84px}.top{background:linear-gradient(135deg,#0b5d35,#16834b 58%,#20a45f);color:#fff;padding:20px 18px 25px;border-radius:0 0 24px 24px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:20px}.pill{font-size:10px;padding:6px 10px;border-radius:20px;background:#ffffff24;border:1px solid #ffffff4c}.wrap{max-width:760px;margin:0 auto;padding:12px 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}h1{font-size:23px;margin:17px 0 4px}.top p{font-size:12px;margin:0;opacity:.9}.title{font-size:17px;font-weight:850;margin:2px 0 12px}.sub{font-size:12px;color:var(--muted);line-height:1.55}.hidden{display:none!important}.notice{padding:11px 12px;border-radius:12px;background:#fff8e8;color:#805800;font-size:11px;line-height:1.55;border:1px solid #f1dfb4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f0f9f3;border-radius:13px;padding:13px}.stat small{font-size:10px;color:var(--muted)}.stat strong{display:block;font-size:19px;margin-top:5px}.btn{border:0;border-radius:11px;background:var(--green);color:#fff;font-weight:800;padding:12px 14px;font-size:13px;width:100%;cursor:pointer}.btn.secondary{background:#e8f7ee;color:var(--dark)}.btn:disabled{opacity:.48}.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #d7e3ef;border-radius:10px;padding:12px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid #b8e4c8;border-color:var(--green)}.tabs{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 22px #153b5b12}.tab{border:0;background:none;color:#819087;font-size:10px;font-weight:750;padding:5px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}.tab .ico{font-size:20px;line-height:1}.tab.active{color:var(--green)}.empty{text-align:center;padding:22px 14px;background:#f4fbf6;border:1px dashed #b9dec7;border-radius:15px}.empty b{display:block;margin:7px 0 4px}.empty p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#fff3d6;color:#805800;font-size:11px;font-weight:800}.status.ok{background:#e5f7eb;color:#126638}.auth-switch{text-align:center;font-size:12px;color:var(--muted);margin-top:13px}.link{border:0;background:none;color:var(--green);font-weight:800;padding:4px;cursor:pointer}.message{font-size:12px;line-height:1.5;margin:10px 0;padding:10px 12px;border-radius:10px;display:none}.message.show{display:block}.message.error{background:#fff0f0;color:#a22}.message.success{background:#eaf8ee;color:#126638}.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}@media(min-width:761px){.wrap{max-width:760px}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}body{padding-bottom:84px}.top{background:linear-gradient(135deg,#0b5d35,#16834b 58%,#20a45f);color:#fff;padding:20px 18px 25px;border-radius:0 0 24px 24px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:20px}.pill{font-size:10px;padding:6px 10px;border-radius:20px;background:#ffffff24;border:1px solid #ffffff4c}.wrap{max-width:760px;margin:0 auto;padding:12px 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}h1{font-size:23px;margin:17px 0 4px}.top p{font-size:12px;margin:0;opacity:.9}.title{font-size:17px;font-weight:850;margin:2px 0 12px}.sub{font-size:12px;color:var(--muted);line-height:1.55}.hidden{display:none!important}.notice{padding:11px 12px;border-radius:12px;background:#fff8e8;color:#805800;font-size:11px;line-height:1.55;border:1px solid #f1dfb4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f0f9f3;border-radius:13px;padding:13px}.stat small{font-size:10px;color:var(--muted)}.stat strong{display:block;font-size:19px;margin-top:5px}.btn{border:0;border-radius:11px;background:var(--green);color:#fff;font-weight:800;padding:12px 14px;font-size:13px;width:100%;cursor:pointer}.btn.secondary{background:#e8f7ee;color:var(--dark)}.btn:disabled{opacity:.48}.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #d7e3ef;border-radius:10px;padding:12px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid #b8e4c8;border-color:var(--green)}.tabs{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 22px #153b5b12}.tab{border:0;background:none;color:#819087;font-size:10px;font-weight:750;padding:5px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}.tab .ico{font-size:20px;line-height:1}.tab.active{color:var(--green)}.empty{text-align:center;padding:22px 14px;background:#f4fbf6;border:1px dashed #b9dec7;border-radius:15px}.empty b{display:block;margin:7px 0 4px}.empty p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#fff3d6;color:#805800;font-size:11px;font-weight:800}.status.ok{background:#e5f7eb;color:#126638}.auth-switch{text-align:center;font-size:12px;color:var(--muted);margin-top:13px}.link{border:0;background:none;color:var(--green);font-weight:800;padding:4px;cursor:pointer}.message{font-size:12px;line-height:1.5;margin:10px 0;padding:10px 12px;border-radius:10px;display:none}.message.show{display:block}.message.error{background:#fff0f0;color:#a22}.message.success{background:#eaf8ee;color:#126638}.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}.doc-list{display:grid;gap:10px}.doc-item{border:1px solid var(--line);border-radius:13px;padding:11px;background:#fbfefc}.doc-item label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.doc-item input{width:100%;font-size:12px}.doc-state{font-size:11px;color:var(--muted);margin-top:6px}.doc-preview{width:54px;height:54px;object-fit:cover;border-radius:9px;margin-top:7px;border:1px solid var(--line)}@media(min-width:761px){.wrap{max-width:760px}}
 </style>
 </head>
 <body>
@@ -40,6 +40,7 @@
    <div class="notice" style="margin-top:13px">Akun Driver harus disetujui admin dan kendaraan diverifikasi sebelum menerima order. Fitur online dan penugasan order belum diaktifkan.</div>
   </div>
   <div class="panel"><div class="title">Data kendaraan</div><div id="vehicleSummary" class="sub">Memuat data kendaraan…</div></div>
+   <div class="panel"><div class="row-between"><div class="title">Kelengkapan Dokumen</div><span id="docCount" class="status">0/7</span></div><p class="sub">Unggah foto yang jelas. Semua dokumen disimpan secara privat dan hanya dapat diakses oleh akun Driver pemiliknya pada tahap ini.</p><div class="doc-list" id="documentList"><div class="doc-item"><label for="doc-profile_photo">Foto profil</label><input id="doc-profile_photo" type="file" accept="image/jpeg,image/png,image/webp" capture="user"><div class="doc-state" id="state-profile_photo">Belum diunggah</div></div><div class="doc-item"><label for="doc-ktp">Foto KTP</label><input id="doc-ktp" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-ktp">Belum diunggah</div></div><div class="doc-item"><label for="doc-sim">Foto SIM</label><input id="doc-sim" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-sim">Belum diunggah</div></div><div class="doc-item"><label for="doc-stnk">Foto STNK</label><input id="doc-stnk" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-stnk">Belum diunggah</div></div><div class="doc-item"><label for="doc-selfie_ktp">Selfie bersama KTP</label><input id="doc-selfie_ktp" type="file" accept="image/jpeg,image/png,image/webp" capture="user"><div class="doc-state" id="state-selfie_ktp">Belum diunggah</div></div><div class="doc-item"><label for="doc-vehicle_front">Foto kendaraan tampak depan</label><input id="doc-vehicle_front" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-vehicle_front">Belum diunggah</div></div><div class="doc-item"><label for="doc-vehicle_side">Foto kendaraan tampak samping</label><input id="doc-vehicle_side" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-vehicle_side">Belum diunggah</div></div></div><div id="documentMessage" class="message"></div><button class="btn" id="uploadDocumentsButton" type="button" style="margin-top:12px">Upload dokumen yang dipilih</button><p class="sub" style="margin-top:9px">Format JPG, PNG, atau WEBP. Maksimal 10 MB per foto. Kamu bisa mengunggah bertahap.</p></div>
  </section>
  <section id="orders" class="page hidden"><div class="panel"><div class="title">Order Kendaraan</div><div class="empty"><div style="font-size:30px">🚚</div><b>Fitur order belum diaktifkan</b><p>Order akan dihubungkan setelah alur verifikasi dan dashboard admin staging selesai diuji.</p></div></div></section>
  <section id="history" class="page hidden"><div class="panel"><div class="title">Riwayat Perjalanan</div><div class="empty"><div style="font-size:30px">📋</div><b>Belum ada riwayat</b><p>Riwayat akan tampil setelah sistem order Driver diaktifkan.</p></div></div></section>
@@ -54,6 +55,9 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_OJw4fmAHQvRWbRJKCRtg4Q_VW6oGN-P";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 let authMode="login";
+let currentDriverUser=null;
+let driverDocumentMap={};
+const DRIVER_DOCS=[["profile_photo","Foto profil"],["ktp","KTP"],["sim","SIM"],["stnk","STNK"],["selfie_ktp","Selfie bersama KTP"],["vehicle_front","Foto kendaraan depan"],["vehicle_side","Foto kendaraan samping"]];
 function message(text,type="success"){const el=$("authMessage");el.textContent=text;el.className="message show "+type}
 function clearMessage(){const el=$("authMessage");el.textContent="";el.className="message"}
 function setBusy(button,busy,label){button.disabled=busy;button.textContent=busy?"Memproses…":label}
@@ -77,6 +81,7 @@ async function completeRegistration(user){
  }
 }
 async function loadApp(user){
+ currentDriverUser=user;
  $("authPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("bottomNav").classList.remove("hidden");$("welcomeTitle").textContent="Halo, "+(user.user_metadata?.full_name||user.email||"Driver")+"!";
  try{
   await completeRegistration(user);
@@ -86,6 +91,7 @@ async function loadApp(user){
   ]);
   if(pe) throw pe;if(ve) throw ve;
   if(!profile){$("profileDetails").textContent="Profil belum ditemukan. Silakan hubungi admin staging.";return}
+   await loadDriverDocuments(user.id);
   const names={pickup:"Pickup",blind_van:"Blind Van",engkel:"Engkel",truk:"Truk"};
   const status=profile.account_status||"pending";
   $("accountStatus").textContent=status==="approved"?"Disetujui":status==="rejected"?"Ditolak":status==="suspended"?"Ditangguhkan":"Menunggu";
@@ -115,7 +121,50 @@ $("loginForm").addEventListener("submit",async e=>{
  catch(err){message(err.message||"Tidak dapat masuk. Periksa email dan password.","error")}
  finally{setBusy(btn,false,"Masuk")}
 });
-$("signOutButton").addEventListener("click",async()=>{await db.auth.signOut();$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden");showAuth("login")});
+async function loadDriverDocuments(userId){
+ const {data,error}=await db.from("driver_documents").select("document_type,verification_status,storage_path").eq("driver_id",userId);
+ if(error) throw error;
+ driverDocumentMap={};(data||[]).forEach(d=>driverDocumentMap[d.document_type]=d);
+ let approved=0;
+ for(const [type,label] of DRIVER_DOCS){
+  const row=driverDocumentMap[type],state=$("state-"+type);
+  if(row){
+   state.textContent=row.verification_status==="approved"?"Disetujui":row.verification_status==="rejected"?"Perlu diperbaiki":"Terkirim • Menunggu verifikasi";
+   if(row.verification_status==="approved") approved++;
+   const {data:signed}=await db.storage.from("driver-private-documents").createSignedUrl(row.storage_path,300);
+   if(signed?.signedUrl){let img=document.getElementById("preview-"+type);if(!img){img=document.createElement("img");img.id="preview-"+type;img.className="doc-preview";state.after(img)}img.src=signed.signedUrl}
+  }else state.textContent="Belum diunggah";
+ }
+ $("docCount").textContent=Object.keys(driverDocumentMap).length+"/7";
+ $("docCount").className="status "+(approved===7?"ok":"");
+}
+function documentMessage(text,type="success"){const el=$("documentMessage");el.textContent=text;el.className="message show "+type}
+$("uploadDocumentsButton").addEventListener("click",async()=>{
+ if(!currentDriverUser){documentMessage("Silakan masuk kembali.","error");return}
+ const btn=$("uploadDocumentsButton");btn.disabled=true;btn.textContent="Mengunggah…";
+ let uploaded=0,failed=0;
+ try{
+  for(const [type,label] of DRIVER_DOCS){
+   const input=$("doc-"+type),file=input.files?.[0];if(!file)continue;
+   const state=$("state-"+type);
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){state.textContent="Format tidak didukung";failed++;continue}
+   if(file.size>10*1024*1024){state.textContent="File melebihi 10 MB";failed++;continue}
+   state.textContent="Sedang mengunggah…";
+   const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
+   const old=driverDocumentMap[type],path=currentDriverUser.id+"/"+type+"-"+Date.now()+"."+ext;
+   const {error:uploadError}=await db.storage.from("driver-private-documents").upload(path,file,{contentType:file.type,upsert:false});
+   if(uploadError){state.textContent="Gagal: "+uploadError.message;failed++;continue}
+   const {error:rowError}=await db.from("driver_documents").upsert({driver_id:currentDriverUser.id,document_type:type,storage_path:path,verification_status:"pending"},{onConflict:"driver_id,document_type"});
+   if(rowError){await db.storage.from("driver-private-documents").remove([path]);state.textContent="Gagal menyimpan data: "+rowError.message;failed++;continue}
+   if(old?.storage_path) await db.storage.from("driver-private-documents").remove([old.storage_path]);
+   uploaded++;input.value="";state.textContent="Terkirim • Menunggu verifikasi";
+  }
+  await loadDriverDocuments(currentDriverUser.id);
+  documentMessage(uploaded+" dokumen berhasil diunggah"+(failed?", "+failed+" gagal. Periksa keterangan masing-masing foto.":"."),failed?"error":"success");
+ }catch(err){documentMessage(err.message||"Upload gagal. Coba kembali.","error")}
+ finally{btn.disabled=false;btn.textContent="Upload dokumen yang dipilih"}
+});
+$("signOutButton").addEventListener("click",async()=>{currentDriverUser=null;await db.auth.signOut();$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden");showAuth("login")});
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));window.scrollTo({top:0,behavior:"smooth"})}));
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp(session.user);else showAuth("login");db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden")}})})();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261229-1748",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>console.warn("SW staging:",e)));
