@@ -280,7 +280,7 @@ $("uploadDocumentsButton").addEventListener("click",async()=>{
  finally{btn.disabled=false;btn.textContent="Upload dokumen yang dipilih"}
 });
 $("signOutButton").addEventListener("click",async()=>{currentDriverUser=null;await db.auth.signOut();$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden");showAuth("login")});
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));window.scrollTo({top:0,behavior:"smooth"})}));
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));if(btn.dataset.page==="inbox")loadDriverNotifications();if(["availableOrders","currentOrders","history"].includes(btn.dataset.page))loadDriverOrders();window.scrollTo({top:0,behavior:"smooth"})}));
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp(session.user);else showAuth("login");db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden")}})})();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261229-1935",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>console.warn("SW staging:",e)));
 </script>
