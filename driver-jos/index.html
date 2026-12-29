@@ -147,20 +147,24 @@ $("uploadDocumentsButton").addEventListener("click",async()=>{
   for(const [type,label] of DRIVER_DOCS){
    const input=$("doc-"+type),file=input.files?.[0];if(!file)continue;
    const state=$("state-"+type);
-   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){state.textContent="Format tidak didukung";failed++;continue}
-   if(file.size>10*1024*1024){state.textContent="File melebihi 10 MB";failed++;continue}
-   state.textContent="Sedang mengunggah…";
-   const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
-   const old=driverDocumentMap[type],path=currentDriverUser.id+"/"+type+"-"+Date.now()+"."+ext;
-   const {error:uploadError}=await db.storage.from("driver-private-documents").upload(path,file,{contentType:file.type,upsert:false});
-   if(uploadError){state.textContent="Gagal: "+uploadError.message;failed++;continue}
+   const extFromName=(file.name.split(".").pop()||"").toLowerCase();
+   const mimeMap={"jpg":"image/jpeg","jpeg":"image/jpeg","png":"image/png","webp":"image/webp"};
+   const contentType=file.type||mimeMap[extFromName]||"";
+   if(!["image/jpeg","image/png","image/webp"].includes(contentType)){state.textContent="Gagal: format file tidak didukung ("+(file.type||extFromName||"tidak diketahui")+")";failed++;continue}
+   if(file.size>10*1024*1024){state.textContent="Gagal: file melebihi 10 MB";failed++;continue}
+   state.textContent="Sedang mengunggah foto…";
+   const ext=contentType==="image/jpeg"?"jpg":contentType==="image/png"?"png":"webp";
+   const previous=driverDocumentMap[type],path=currentDriverUser.id+"/"+type+"-"+Date.now()+"."+ext;
+   const {error:uploadError}=await db.storage.from("driver-private-documents").upload(path,file,{contentType,upsert:false});
+   if(uploadError){state.textContent="GAGAL UPLOAD: "+uploadError.message;failed++;continue}
    const {error:rowError}=await db.from("driver_documents").upsert({driver_id:currentDriverUser.id,document_type:type,storage_path:path,verification_status:"pending"},{onConflict:"driver_id,document_type"});
-   if(rowError){await db.storage.from("driver-private-documents").remove([path]);state.textContent="Gagal menyimpan data: "+rowError.message;failed++;continue}
-   if(old?.storage_path) await db.storage.from("driver-private-documents").remove([old.storage_path]);
+   if(rowError){await db.storage.from("driver-private-documents").remove([path]);state.textContent="GAGAL SIMPAN DATA: "+rowError.message;failed++;continue}
+   if(previous?.storage_path) await db.storage.from("driver-private-documents").remove([previous.storage_path]);
+   driverDocumentMap[type]={document_type:type,verification_status:"pending",storage_path:path};
    uploaded++;input.value="";state.textContent="Terkirim • Menunggu verifikasi";
   }
-  await loadDriverDocuments(currentDriverUser.id);
-  documentMessage(uploaded+" dokumen berhasil diunggah"+(failed?", "+failed+" gagal. Periksa keterangan masing-masing foto.":"."),failed?"error":"success");
+  $("docCount").textContent=Object.keys(driverDocumentMap).length+"/7";
+  documentMessage(uploaded+" dokumen berhasil diunggah"+(failed?", "+failed+" gagal. Lihat pesan merah tepat di bawah tiap dokumen untuk mengetahui penyebabnya.":"."),failed?"error":"success");
  }catch(err){documentMessage(err.message||"Upload gagal. Coba kembali.","error")}
  finally{btn.disabled=false;btn.textContent="Upload dokumen yang dipilih"}
 });
