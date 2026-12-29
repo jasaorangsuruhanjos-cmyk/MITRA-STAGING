@@ -1,21 +1,31 @@
-# JOS Driver — Staging Preview
+# JOS Driver — Staging
 
-Aplikasi Driver JOS dibuat sebagai aplikasi terpisah dengan acuan visual Portal Mitra JOS: palet hijau, panel, navigasi bawah, struktur halaman, dan identitas JOS.
+Aplikasi Driver JOS dibuat terpisah dari aplikasi pelanggan dan Portal Mitra produksi.
 
-## Status
-- UI/PWA preview sudah dibuat.
-- Login dan registrasi belum dihubungkan.
-- Order, penerimaan order, GPS, status perjalanan, pendapatan, dan notifikasi belum diaktifkan.
-- Tidak ada koneksi ke Supabase pada halaman preview ini.
-- Tidak ada data order contoh.
-- Tidak mengubah aplikasi Mitra atau aplikasi pelanggan.
+## Status saat ini
+- UI aplikasi dan navigasi dasar tersedia.
+- Login email/password dan registrasi Driver terhubung ke proyek Supabase staging khusus.
+- Registrasi menyimpan profil, nomor WhatsApp, jenis kendaraan, dan nomor polisi.
+- Status akun dan kendaraan otomatis berawal dari `pending`; Driver belum bisa menerima order.
+- RLS aktif pada tabel profil, kendaraan, dan dokumen Driver.
+- Belum ada integrasi order produksi, GPS, pembayaran, pendapatan, atau notifikasi.
+- Tidak ada koneksi ke database produksi JOS atau Rush Hour.
 
-## Tahap integrasi berikutnya
-Sebelum mengaktifkan akun, order, dan GPS, siapkan backend staging yang benar-benar terisolasi dari database produksi. Repositori MITRA-STAGING saat ini berisi kode yang masih memiliki beberapa query ke proyek Supabase JOS aktif, sehingga tidak boleh dijadikan backend uji Driver secara langsung.
+## Backend staging
+- Supabase project: `JOS-DRIVER-STAGING`
+- Project ref: `szuerkvchapsciccpeyp`
+- Region: `ap-southeast-1`
+- URL: `https://szuerkvchapsciccpeyp.supabase.co`
+- Frontend hanya menggunakan publishable key. Jangan pernah memasukkan service-role/secret key ke file frontend.
 
-## Jenis kendaraan rencana
+## Tahap berikutnya
+1. Uji pendaftaran dan verifikasi email dari browser.
+2. Siapkan proses persetujuan admin yang aman (hanya admin berwenang yang dapat mengubah status).
+3. Siapkan upload dokumen ke bucket privat dengan aturan akses per Driver.
+4. Setelah alur verifikasi lolos, rancang order kendaraan dan status perjalanan di staging.
+
+## Jenis kendaraan
 Pickup, Blind Van, Engkel, dan Truk.
 
-## URL
-Setelah GitHub Pages pada repositori MITRA-STAGING memublikasikan direktori ini, halaman dapat dibuka melalui:
+## URL aplikasi
 https://jasaorangsuruhanjos-cmyk.github.io/MITRA-STAGING/driver-jos/
