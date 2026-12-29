@@ -181,7 +181,7 @@ $("uploadDocumentsButton").addEventListener("click",async()=>{
    driverDocumentMap[type]={document_type:type,verification_status:"pending",storage_path:path};
    uploaded++;input.value="";state.textContent="Terkirim • Menunggu verifikasi";
   }
-  $("docCount").textContent=Object.keys(driverDocumentMap).length+"/7";
+  await loadDriverDocuments(currentDriverUser.id);
   documentMessage(uploaded+" dokumen berhasil diunggah"+(failed?", "+failed+" gagal. Lihat pesan merah tepat di bawah tiap dokumen untuk mengetahui penyebabnya.":"."),failed?"error":"success");
  }catch(err){documentMessage(err.message||"Upload gagal. Coba kembali.","error")}
  finally{btn.disabled=false;btn.textContent="Upload dokumen yang dipilih"}
