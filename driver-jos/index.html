@@ -125,18 +125,36 @@ async function loadDriverDocuments(userId){
  const {data,error}=await db.from("driver_documents").select("document_type,verification_status,storage_path").eq("driver_id",userId);
  if(error) throw error;
  driverDocumentMap={};(data||[]).forEach(d=>driverDocumentMap[d.document_type]=d);
- let approved=0;
+ let uploadedCount=0,approved=0,needsAction=0;
  for(const [type,label] of DRIVER_DOCS){
-  const row=driverDocumentMap[type],state=$("state-"+type);
+  const row=driverDocumentMap[type],state=$("state-"+type),input=$("doc-"+type);
+  const item=input?.closest(".doc-item");
+  const shouldShow=!row||row.verification_status==="rejected";
+  if(item)item.style.display=shouldShow?"":"none";
   if(row){
-   state.textContent=row.verification_status==="approved"?"Disetujui":row.verification_status==="rejected"?"Perlu diperbaiki":"Terkirim • Menunggu verifikasi";
-   if(row.verification_status==="approved") approved++;
+   uploadedCount++;
+   state.textContent=row.verification_status==="approved"?"Disetujui":row.verification_status==="rejected"?"Ditolak • Silakan unggah ulang dokumen yang benar":"Terkirim • Menunggu verifikasi";
+   if(row.verification_status==="approved")approved++;
+   if(row.verification_status==="rejected")needsAction++;
    const {data:signed}=await db.storage.from("driver-private-documents").createSignedUrl(row.storage_path,300);
-   if(signed?.signedUrl){let img=document.getElementById("preview-"+type);if(!img){img=document.createElement("img");img.id="preview-"+type;img.className="doc-preview";state.after(img)}img.src=signed.signedUrl}
+   if(signed?.signedUrl){
+    let img=document.getElementById("preview-"+type);
+    if(!img){img=document.createElement("img");img.id="preview-"+type;img.className="doc-preview";state.after(img)}
+    img.src=signed.signedUrl;
+   }
   }else state.textContent="Belum diunggah";
  }
- $("docCount").textContent=Object.keys(driverDocumentMap).length+"/7";
- $("docCount").className="status "+(approved===7?"ok":"");
+ const complete=uploadedCount===DRIVER_DOCS.length&&needsAction===0;
+ $("docCount").textContent=uploadedCount+"/7";
+ $("docCount").className="status "+(complete?"ok":"");
+ $("documentList").style.display=complete?"none":"";
+ $("uploadDocumentsButton").style.display=complete?"none":"";
+ const help=$("uploadDocumentsButton").nextElementSibling;
+ if(help)help.style.display=complete?"none":"";
+ let summary=document.getElementById("documentCompleteMessage");
+ if(!summary){summary=document.createElement("div");summary.id="documentCompleteMessage";summary.className="notice";$("documentList").after(summary)}
+ summary.style.display=complete?"block":"none";
+ summary.textContent="Semua dokumen sudah terkirim. Form upload akan muncul kembali jika ada dokumen yang ditolak admin dan perlu diunggah ulang.";
 }
 function documentMessage(text,type="success"){const el=$("documentMessage");el.textContent=text;el.className="message show "+type}
 $("uploadDocumentsButton").addEventListener("click",async()=>{
