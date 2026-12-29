@@ -62,9 +62,13 @@ $("switchAuth").addEventListener("click",()=>showAuth(authMode==="login"?"regist
 async function completeRegistration(user){
  const meta=user.user_metadata||{};
  if(!meta.driver_registration) return;
- const profile={user_id:user.id,full_name:meta.full_name,phone:meta.phone,service_area:"Jabodetabek"};
- const {error:pe}=await db.from("driver_profiles").upsert(profile,{onConflict:"user_id"});
- if(pe) throw pe;
+ const {data:currentProfile,error:checkProfileError}=await db.from("driver_profiles").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(checkProfileError) throw checkProfileError;
+ if(!currentProfile){
+  const profile={user_id:user.id,full_name:meta.full_name,phone:meta.phone,service_area:"Jabodetabek"};
+  const {error:pe}=await db.from("driver_profiles").insert(profile);
+  if(pe) throw pe;
+ }
  const {data:existing,error:ve}=await db.from("driver_vehicles").select("id").eq("driver_id",user.id).limit(1);
  if(ve) throw ve;
  if(!existing||existing.length===0){
