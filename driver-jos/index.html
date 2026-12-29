@@ -102,7 +102,7 @@ $("registerForm").addEventListener("submit",async e=>{
  e.preventDefault();clearMessage();const btn=$("registerButton");setBusy(btn,true,"Daftar sebagai Driver");
  const full_name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,vehicle_type=$("regVehicle").value,license_plate=$("regPlate").value.trim().toUpperCase();
  try{
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{driver_registration:true,full_name,phone,vehicle_type,license_plate}}});
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:"https://jasaorangsuruhanjos-cmyk.github.io/MITRA-STAGING/driver-jos/",data:{driver_registration:true,full_name,phone,vehicle_type,license_plate}}});
   if(error)throw error;
   if(data.session){await completeRegistration(data.user);message("Pendaftaran berhasil dikirim. Status akun dan kendaraan menunggu persetujuan admin.","success");await loadApp(data.user)}
   else{message("Pendaftaran akun berhasil. Silakan cek email untuk verifikasi, lalu masuk kembali. Data pendaftaran tersimpan pada akun Anda.","success");showAuth("login")}
