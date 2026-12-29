@@ -1,14 +1,119 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#16834b"><meta name="application-name" content="JOS Driver"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="https://mitra.jasaorangsuruhan.my.id/jos-mitra-192.png"><title>JOS Driver • Staging</title>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#16834b"><meta name="application-name" content="JOS Driver">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="https://mitra.jasaorangsuruhan.my.id/jos-mitra-192.png">
+<title>JOS Driver • Staging</title>
 <style>
-:root{--green:#16834b;--green2:#20a45f;--dark:#0b5d35;--pale:#e8f7ee;--ink:#183b2b;--muted:#718579;--line:#dceee3;--bg:#f4faf6;--red:#c43c42;--shadow:0 10px 28px rgba(16,105,57,.09)}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}body{padding-bottom:82px}.top{background:linear-gradient(135deg,#0b5d35,#16834b 58%,#20a45f);color:#fff;padding:20px 18px 25px;border-radius:0 0 24px 24px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:20px}.pill{font-size:10px;padding:6px 10px;border-radius:20px;background:#ffffff24;border:1px solid #ffffff4c}.wrap{max-width:760px;margin:0 auto;padding:12px 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}h1{font-size:23px;margin:17px 0 4px}.top p{font-size:12px;margin:0;opacity:.9}.title{font-size:17px;font-weight:850;margin:2px 0 12px}.sub{font-size:12px;color:var(--muted);line-height:1.55}.hidden{display:none!important}.notice{padding:11px 12px;border-radius:12px;background:#fff8e8;color:#805800;font-size:11px;line-height:1.55;border:1px solid #f1dfb4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f0f9f3;border-radius:13px;padding:13px}.stat small{font-size:10px;color:var(--muted)}.stat strong{display:block;font-size:19px;margin-top:5px}.btn{border:0;border-radius:11px;background:var(--green);color:#fff;font-weight:800;padding:11px 14px;font-size:12px}.btn:disabled{opacity:.48}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #d7e3ef;border-radius:10px;padding:12px;font:inherit;font-size:13px;background:#fff}.tabs{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 22px #153b5b12}.tab{border:0;background:none;color:#819087;font-size:10px;font-weight:750;padding:5px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}.tab .ico{font-size:20px;line-height:1}.tab.active{color:var(--green)}.empty{text-align:center;padding:22px 14px;background:#f4fbf6;border:1px dashed #b9dec7;border-radius:15px}.empty b{display:block;margin:7px 0 4px}.empty p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}@media(min-width:761px){.wrap{max-width:760px}}
-</style></head><body>
-<header class="top"><div class="topline"><div class="brand">JOS <span style="font-weight:500">• Driver</span></div><span class="pill">STAGING · PRATINJAU</span></div><h1>Selamat datang, Driver JOS</h1><p>Bersama JOS, semua pasti beres!</p></header>
+:root{--green:#16834b;--green2:#20a45f;--dark:#0b5d35;--pale:#e8f7ee;--ink:#183b2b;--muted:#718579;--line:#dceee3;--bg:#f4faf6;--red:#c43c42;--shadow:0 10px 28px rgba(16,105,57,.09)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}body{padding-bottom:84px}.top{background:linear-gradient(135deg,#0b5d35,#16834b 58%,#20a45f);color:#fff;padding:20px 18px 25px;border-radius:0 0 24px 24px}.topline{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:20px}.pill{font-size:10px;padding:6px 10px;border-radius:20px;background:#ffffff24;border:1px solid #ffffff4c}.wrap{max-width:760px;margin:0 auto;padding:12px 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}h1{font-size:23px;margin:17px 0 4px}.top p{font-size:12px;margin:0;opacity:.9}.title{font-size:17px;font-weight:850;margin:2px 0 12px}.sub{font-size:12px;color:var(--muted);line-height:1.55}.hidden{display:none!important}.notice{padding:11px 12px;border-radius:12px;background:#fff8e8;color:#805800;font-size:11px;line-height:1.55;border:1px solid #f1dfb4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f0f9f3;border-radius:13px;padding:13px}.stat small{font-size:10px;color:var(--muted)}.stat strong{display:block;font-size:19px;margin-top:5px}.btn{border:0;border-radius:11px;background:var(--green);color:#fff;font-weight:800;padding:12px 14px;font-size:13px;width:100%;cursor:pointer}.btn.secondary{background:#e8f7ee;color:var(--dark)}.btn:disabled{opacity:.48}.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #d7e3ef;border-radius:10px;padding:12px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid #b8e4c8;border-color:var(--green)}.tabs{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 22px #153b5b12}.tab{border:0;background:none;color:#819087;font-size:10px;font-weight:750;padding:5px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}.tab .ico{font-size:20px;line-height:1}.tab.active{color:var(--green)}.empty{text-align:center;padding:22px 14px;background:#f4fbf6;border:1px dashed #b9dec7;border-radius:15px}.empty b{display:block;margin:7px 0 4px}.empty p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#fff3d6;color:#805800;font-size:11px;font-weight:800}.status.ok{background:#e5f7eb;color:#126638}.auth-switch{text-align:center;font-size:12px;color:var(--muted);margin-top:13px}.link{border:0;background:none;color:var(--green);font-weight:800;padding:4px;cursor:pointer}.message{font-size:12px;line-height:1.5;margin:10px 0;padding:10px 12px;border-radius:10px;display:none}.message.show{display:block}.message.error{background:#fff0f0;color:#a22}.message.success{background:#eaf8ee;color:#126638}.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}@media(min-width:761px){.wrap{max-width:760px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topline"><div class="brand">JOS <span style="font-weight:500">• Driver</span></div><span class="pill">STAGING</span></div><h1 id="welcomeTitle">Selamat datang, Driver JOS</h1><p>Bersama JOS, semua pasti beres!</p></header>
 <main class="wrap">
-<section class="panel"><div class="notice"><b>Mode pratinjau staging.</b> Ini tampilan awal aplikasi. Login, order nyata, GPS, dan perubahan status belum diaktifkan agar tidak menyentuh database produksi.</div></section>
-<section id="home" class="page"><div class="panel"><div class="title">Ringkasan Driver</div><div class="grid"><div class="stat"><small>Status akun</small><strong>Pratinjau</strong></div><div class="stat"><small>Status kerja</small><strong>Offline</strong></div><div class="stat"><small>Order hari ini</small><strong>0</strong></div><div class="stat"><small>Pendapatan</small><strong>Rp0</strong></div></div><div class="field"><label>Jenis kendaraan</label><select disabled><option>Pilih kendaraan (belum aktif)</option><option>Pickup</option><option>Blind Van</option><option>Engkel</option><option>Truk</option></select></div><button class="btn" disabled>Aktifkan status online</button></div><div class="panel"><div class="title">Kesiapan menerima order</div><p class="sub">Setelah akun disetujui admin dan kendaraan diverifikasi, Driver dapat menerima order pindahan sesuai jenis kendaraan dan area layanan.</p></div></section>
-<section id="orders" class="page hidden"><div class="panel"><div class="title">Order Kendaraan</div><div class="empty"><div style="font-size:30px">🚚</div><b>Belum ada order</b><p>Order kendaraan akan tampil di sini setelah sistem Driver terhubung ke database staging dan admin mengaktifkan penugasan.</p></div></div></section>
-<section id="history" class="page hidden"><div class="panel"><div class="title">Riwayat Perjalanan</div><div class="empty"><div style="font-size:30px">📋</div><b>Belum ada riwayat</b><p>Riwayat order yang selesai akan ditampilkan di halaman ini.</p></div></div></section>
-<section id="account" class="page hidden"><div class="panel"><div class="title">Profil Driver</div><div class="field"><label>Nama lengkap</label><input disabled placeholder="Diisi saat registrasi"></div><div class="field"><label>Nomor WhatsApp</label><input disabled placeholder="Nomor aktif Driver"></div><div class="field"><label>Jenis kendaraan</label><select disabled><option>Pilih jenis kendaraan</option><option>Pickup</option><option>Blind Van</option><option>Engkel</option><option>Truk</option></select></div><div class="field"><label>Nomor polisi</label><input disabled placeholder="Contoh: B 1234 XYZ"></div><div class="field"><label>Area operasional</label><input disabled value="Jabodetabek"></div><button class="btn" disabled>Simpan profil</button></div></section>
-</main><nav class="tabs" id="bottomNav"><button class="tab active" data-page="home"><span class="ico">🏠</span>Beranda</button><button class="tab" data-page="orders"><span class="ico">🚚</span>Order</button><button class="tab" data-page="history"><span class="ico">📋</span>Riwayat</button><button class="tab" data-page="account"><span class="ico">👤</span>Akun</button></nav>
-<script>document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==btn.dataset.page));window.scrollTo({top:0,behavior:'smooth'});}));if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('SW staging:',e)));</script></body></html>
+<section id="authPanel" class="panel">
+ <div class="title" id="authTitle">Masuk Driver</div>
+ <p class="sub" id="authIntro">Masuk untuk mengakses akun Driver JOS.</p>
+ <div id="authMessage" class="message"></div>
+ <form id="loginForm">
+  <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="email" placeholder="Email aktif" required></div>
+  <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" required minlength="6"></div>
+  <button class="btn" type="submit" id="loginButton">Masuk</button>
+ </form>
+ <form id="registerForm" class="hidden">
+  <div class="field"><label>Nama lengkap</label><input id="regName" autocomplete="name" placeholder="Nama sesuai identitas" required maxlength="100"></div>
+  <div class="field"><label>Nomor WhatsApp</label><input id="regPhone" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required maxlength="20"></div>
+  <div class="field"><label>Email</label><input id="regEmail" type="email" autocomplete="email" placeholder="Email aktif" required></div>
+  <div class="field"><label>Password (minimal 6 karakter)</label><input id="regPassword" type="password" autocomplete="new-password" required minlength="6"></div>
+  <div class="field"><label>Jenis kendaraan</label><select id="regVehicle" required><option value="">Pilih kendaraan</option><option value="pickup">Pickup</option><option value="blind_van">Blind Van</option><option value="engkel">Engkel</option><option value="truk">Truk</option></select></div>
+  <div class="field"><label>Nomor polisi</label><input id="regPlate" placeholder="Contoh: B 1234 XYZ" required maxlength="20"></div>
+  <button class="btn" type="submit" id="registerButton">Daftar sebagai Driver</button>
+ </form>
+ <div class="auth-switch"><span id="switchText">Belum punya akun?</span> <button class="link" id="switchAuth" type="button">Daftar Driver</button></div>
+</section>
+<section id="appPanel" class="hidden">
+ <section id="home" class="page">
+  <div class="panel"><div class="row-between"><div class="title">Ringkasan Driver</div><span id="accountBadge" class="status">Menunggu verifikasi</span></div>
+   <div class="grid"><div class="stat"><small>Status akun</small><strong id="accountStatus">Menunggu</strong></div><div class="stat"><small>Status kerja</small><strong>Offline</strong></div><div class="stat"><small>Order hari ini</small><strong>0</strong></div><div class="stat"><small>Pendapatan</small><strong>Rp0</strong></div></div>
+   <div class="notice" style="margin-top:13px">Akun Driver harus disetujui admin dan kendaraan diverifikasi sebelum menerima order. Fitur online dan penugasan order belum diaktifkan.</div>
+  </div>
+  <div class="panel"><div class="title">Data kendaraan</div><div id="vehicleSummary" class="sub">Memuat data kendaraan…</div></div>
+ </section>
+ <section id="orders" class="page hidden"><div class="panel"><div class="title">Order Kendaraan</div><div class="empty"><div style="font-size:30px">🚚</div><b>Fitur order belum diaktifkan</b><p>Order akan dihubungkan setelah alur verifikasi dan dashboard admin staging selesai diuji.</p></div></div></section>
+ <section id="history" class="page hidden"><div class="panel"><div class="title">Riwayat Perjalanan</div><div class="empty"><div style="font-size:30px">📋</div><b>Belum ada riwayat</b><p>Riwayat akan tampil setelah sistem order Driver diaktifkan.</p></div></div></section>
+ <section id="account" class="page hidden"><div class="panel"><div class="title">Profil Driver</div><div id="profileDetails" class="sub">Memuat profil…</div><button class="btn secondary" id="signOutButton" type="button" style="margin-top:15px">Keluar akun</button></div></section>
+</section>
+</main>
+<nav class="tabs hidden" id="bottomNav"><button class="tab active" data-page="home"><span class="ico">🏠</span>Beranda</button><button class="tab" data-page="orders"><span class="ico">🚚</span>Order</button><button class="tab" data-page="history"><span class="ico">📋</span>Riwayat</button><button class="tab" data-page="account"><span class="ico">👤</span>Akun</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://szuerkvchapsciccpeyp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_OJw4fmAHQvRWbRJKCRtg4Q_VW6oGN-P";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let authMode="login";
+function message(text,type="success"){const el=$("authMessage");el.textContent=text;el.className="message show "+type}
+function clearMessage(){const el=$("authMessage");el.textContent="";el.className="message"}
+function setBusy(button,busy,label){button.disabled=busy;button.textContent=busy?"Memproses…":label}
+function showAuth(mode){authMode=mode;clearMessage();const login=mode==="login";$("loginForm").classList.toggle("hidden",!login);$("registerForm").classList.toggle("hidden",login);$("authTitle").textContent=login?"Masuk Driver":"Pendaftaran Driver";$("authIntro").textContent=login?"Masuk untuk mengakses akun Driver JOS.":"Isi data dengan benar. Pendaftaran akan menunggu pemeriksaan admin."; $("switchText").textContent=login?"Belum punya akun?":"Sudah punya akun?";$("switchAuth").textContent=login?"Daftar Driver":"Masuk"}
+$("switchAuth").addEventListener("click",()=>showAuth(authMode==="login"?"register":"login"));
+async function completeRegistration(user){
+ const meta=user.user_metadata||{};
+ if(!meta.driver_registration) return;
+ const profile={user_id:user.id,full_name:meta.full_name,phone:meta.phone,service_area:"Jabodetabek"};
+ const {error:pe}=await db.from("driver_profiles").upsert(profile,{onConflict:"user_id"});
+ if(pe) throw pe;
+ const {data:existing,error:ve}=await db.from("driver_vehicles").select("id").eq("driver_id",user.id).limit(1);
+ if(ve) throw ve;
+ if(!existing||existing.length===0){
+  const {error}=await db.from("driver_vehicles").insert({driver_id:user.id,vehicle_type:meta.vehicle_type,license_plate:meta.license_plate,verification_status:"pending",is_active:false});
+  if(error) throw error;
+ }
+}
+async function loadApp(user){
+ $("authPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("bottomNav").classList.remove("hidden");$("welcomeTitle").textContent="Halo, "+(user.user_metadata?.full_name||user.email||"Driver")+"!";
+ try{
+  await completeRegistration(user);
+  const [{data:profile,error:pe},{data:vehicles,error:ve}]=await Promise.all([
+   db.from("driver_profiles").select("full_name,phone,service_area,account_status").eq("user_id",user.id).maybeSingle(),
+   db.from("driver_vehicles").select("vehicle_type,license_plate,verification_status,is_active").eq("driver_id",user.id).limit(5)
+  ]);
+  if(pe) throw pe;if(ve) throw ve;
+  if(!profile){$("profileDetails").textContent="Profil belum ditemukan. Silakan hubungi admin staging.";return}
+  const names={pickup:"Pickup",blind_van:"Blind Van",engkel:"Engkel",truk:"Truk"};
+  const status=profile.account_status||"pending";
+  $("accountStatus").textContent=status==="approved"?"Disetujui":status==="rejected"?"Ditolak":status==="suspended"?"Ditangguhkan":"Menunggu";
+  $("accountBadge").textContent=status==="approved"?"Akun disetujui":"Menunggu verifikasi";
+  $("accountBadge").className="status "+(status==="approved"?"ok":"");
+  const vehicle=vehicles?.[0];
+  $("vehicleSummary").textContent=vehicle?names[vehicle.vehicle_type]+" • "+vehicle.license_plate+" • "+(vehicle.verification_status==="approved"?"Kendaraan disetujui":"Menunggu verifikasi kendaraan"):"Belum ada data kendaraan";
+  $("profileDetails").innerHTML="<b>"+escapeHtml(profile.full_name)+"</b><br>WhatsApp: "+escapeHtml(profile.phone)+"<br>Area: "+escapeHtml(profile.service_area)+"<br>Status akun: "+escapeHtml(statusLabel(status))+"<br>Kendaraan: "+(vehicle?escapeHtml(names[vehicle.vehicle_type]||vehicle.vehicle_type)+" • "+escapeHtml(vehicle.license_plate):"Belum terdaftar");
+ }catch(e){console.error(e);$("profileDetails").textContent="Data belum dapat dimuat: "+(e.message||"Kesalahan koneksi")}
+}
+function statusLabel(s){return s==="approved"?"Disetujui":s==="rejected"?"Ditolak":s==="suspended"?"Ditangguhkan":"Menunggu verifikasi"}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMessage();const btn=$("registerButton");setBusy(btn,true,"Daftar sebagai Driver");
+ const full_name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,vehicle_type=$("regVehicle").value,license_plate=$("regPlate").value.trim().toUpperCase();
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{driver_registration:true,full_name,phone,vehicle_type,license_plate}}});
+  if(error)throw error;
+  if(data.session){await completeRegistration(data.user);message("Pendaftaran berhasil dikirim. Status akun dan kendaraan menunggu persetujuan admin.","success");await loadApp(data.user)}
+  else{message("Pendaftaran akun berhasil. Silakan cek email untuk verifikasi, lalu masuk kembali. Data pendaftaran tersimpan pada akun Anda.","success");showAuth("login")}
+ }catch(err){message(err.message||"Pendaftaran gagal. Coba kembali.","error")}
+ finally{setBusy(btn,false,"Daftar sebagai Driver")}
+});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMessage();const btn=$("loginButton");setBusy(btn,true,"Masuk");
+ try{const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)throw error;await loadApp(data.user)}
+ catch(err){message(err.message||"Tidak dapat masuk. Periksa email dan password.","error")}
+ finally{setBusy(btn,false,"Masuk")}
+});
+$("signOutButton").addEventListener("click",async()=>{await db.auth.signOut();$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden");showAuth("login")});
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));window.scrollTo({top:0,behavior:"smooth"})}));
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp(session.user);else showAuth("login");db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden")}})})();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(e=>console.warn("SW staging:",e)));
+</script>
+</body></html>
