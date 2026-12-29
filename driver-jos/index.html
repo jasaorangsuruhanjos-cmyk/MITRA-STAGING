@@ -105,7 +105,7 @@ async function loadApp(user){
   if(pendingNotice)pendingNotice.style.display=status==="approved"?"none":"block";
   if(status==="approved"){
    try{
-    const {data:showApprovalMessage,error:noticeError}=await db.rpc("consume_driver_approval_notice");
+    const {data:showApprovalMessage,error:noticeError}=await db.from("driver_approval_notice_receipts").insert({driver_id:user.id}).select("driver_id").maybeSingle();
     if(!noticeError&&showApprovalMessage){
      const toast=$("driverApprovalToast");
      if(toast){toast.classList.add("show");window.setTimeout(()=>toast.classList.remove("show"),5000)}
