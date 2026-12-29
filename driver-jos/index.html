@@ -144,13 +144,21 @@ async function loadDriverOrders(){
  if(!currentDriverUser)return;
  const availableBox=$('availableOrderList'),currentBox=$('currentOrderList'),historyBox=$('driverHistoryList');
  try{
+  const safeFields='id,order_code,service_name,description,pickup_area,destination_area,price_amount,status,assigned_driver_id,created_at,accepted_at,completed_at,updated_at';
   const [a,c,h]=await Promise.all([
-   db.from('driver_orders').select('*').eq('status','available').is('assigned_driver_id',null).order('created_at',{ascending:false}),
-   db.from('driver_orders').select('*').eq('assigned_driver_id',currentDriverUser.id).in('status',['accepted','on_the_way','in_progress']).order('created_at',{ascending:false}),
-   db.from('driver_orders').select('*').eq('assigned_driver_id',currentDriverUser.id).in('status',['completed','cancelled']).order('created_at',{ascending:false})
+   db.from('driver_orders').select(safeFields).eq('status','available').is('assigned_driver_id',null).order('created_at',{ascending:false}),
+   db.from('driver_orders').select(safeFields).eq('assigned_driver_id',currentDriverUser.id).in('status',['accepted','on_the_way','in_progress']).order('created_at',{ascending:false}),
+   db.from('driver_orders').select(safeFields).eq('assigned_driver_id',currentDriverUser.id).in('status',['completed','cancelled']).order('created_at',{ascending:false})
   ]);
   if(a.error)throw a.error;if(c.error)throw c.error;if(h.error)throw h.error;
-  driverOrdersCache={available:a.data||[],current:c.data||[],history:h.data||[]};
+  const privateIds=[...(c.data||[]),...(h.data||[])].map(o=>o.id);
+  let privateRows=[];
+  if(privateIds.length){
+   const {data:details,error:detailError}=await db.from('driver_order_details').select('*').in('order_id',privateIds);
+   if(detailError)throw detailError;privateRows=details||[];
+  }
+  const detailMap=Object.fromEntries(privateRows.map(d=>[d.order_id,d]));
+  driverOrdersCache={available:a.data||[],current:(c.data||[]).map(o=>({...o,...detailMap[o.id]})),history:(h.data||[]).map(o=>({...o,...detailMap[o.id]}))};
   availableBox.innerHTML=driverOrdersCache.available.length?driverOrdersCache.available.map(o=>orderCard(o,'available')).join(''):'<div class="empty"><b>Belum ada pesanan tersedia</b><p>Pesanan baru akan muncul di sini setelah Admin JOS menerbitkannya.</p></div>';
   currentBox.innerHTML=driverOrdersCache.current.length?driverOrdersCache.current.map(o=>orderCard(o,'current')).join(''):'<div class="empty"><b>Belum ada pesanan yang diambil</b><p>Pesanan yang kamu terima akan muncul di sini.</p></div>';
   historyBox.innerHTML=driverOrdersCache.history.length?driverOrdersCache.history.map(o=>orderCard(o,'history')).join(''):'<div class="empty"><b>Belum ada riwayat pekerjaan</b><p>Pekerjaan selesai dan pesanan yang dibatalkan akan tercatat di sini.</p></div>';
