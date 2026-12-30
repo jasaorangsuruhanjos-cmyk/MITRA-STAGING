@@ -12,16 +12,16 @@
 body:not(.jos-driver-auth){padding-bottom:86px}
 body:not(.jos-driver-auth)>.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 14px}
 #appPanel{width:100%}
-#appPanel .page{width:100%;min-height:calc(100dvh - 160px);display:flex;flex-direction:column}
+#appPanel .page{width:100%;min-height:calc(100dvh - 86px);display:flex;flex-direction:column}
 #appPanel .page.hidden{display:none!important}
-#appPanel .page>.panel{width:100%;flex:1;display:flex;flex-direction:column;min-height:calc(100dvh - 205px);padding:17px;margin:13px 0}
+#appPanel .page>.panel{width:100%;flex:1;display:flex;flex-direction:column;min-height:calc(100dvh - 105px);padding:17px;margin:8px 0 0}
 #appPanel .page>.panel>.row-between{flex-shrink:0}
 #appPanel .page>.panel>div[id$="List"]{width:100%}
 .driver-reload{width:100%;margin-top:auto;min-height:46px;flex-shrink:0}
 #availableOrderList .empty{padding:26px 16px}
 #availableOrderList .empty .emoji{font-size:30px}
 #driverPushMsg{display:block;margin:9px 0 0}
-#account.page{display:block;min-height:calc(100dvh - 160px)}
+#account.page{display:block;min-height:calc(100dvh - 86px)}
 #account.page>.panel{min-height:0}
 #account.page>.panel:last-child{margin-bottom:13px}
 @media(max-width:380px){#appPanel .page>.panel{padding:15px;margin:11px 0}}
@@ -84,7 +84,7 @@ body:not(.jos-driver-auth)>.wrap{padding-top:12px;margin-top:0}
   </div>
  </section>
  <section id="history" class="page hidden"><div class="panel driver-page-panel"><div class="row-between"><div class="title">Riwayat</div></div><div id="driverHistoryList"><div class="empty">Memuat riwayat...</div></div><button class="btn secondary driver-reload" type="button" onclick="loadDriverOrders()">↻ Muat ulang</button></div></section>
- <section id="currentOrders" class="page hidden"><div class="panel driver-page-panel"><div class="row-between"><div class="title">Pesanan Saya</div><button class="btn secondary" type="button" style="width:auto" onclick="loadDriverOrders()">Muat ulang</button></div><div id="currentOrderList"><div class="empty">Memuat pesanan aktif...</div></div><button class="btn secondary driver-reload" type="button" onclick="loadDriverOrders()">↻ Muat ulang</button></div></section>
+ <section id="currentOrders" class="page hidden"><div class="panel driver-page-panel"><div class="row-between"><div class="title">Pesanan Saya</div></div><div id="currentOrderList"><div class="empty">Memuat pesanan aktif...</div></div><button class="btn secondary driver-reload" type="button" onclick="loadDriverOrders()">↻ Muat ulang</button></div></section>
  <section id="inbox" class="page hidden"><div class="panel driver-page-panel"><div class="row-between"><div class="title">Kotak Masuk</div></div><div id="driverInboxList"><div class="empty">Memuat notifikasi...</div></div><button class="btn secondary driver-reload" type="button" onclick="loadDriverNotifications()">↻ Muat ulang</button></div></section>
  <section id="account" class="page hidden">
   <div class="panel">
