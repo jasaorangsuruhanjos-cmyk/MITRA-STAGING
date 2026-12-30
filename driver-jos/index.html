@@ -105,6 +105,19 @@ body:not(.jos-driver-auth)>.wrap{padding-top:12px;margin-top:0}
    <div id="driverApprovalNotice" class="notice" style="margin-top:13px">Akun Driver harus disetujui admin dan kendaraan diverifikasi sebelum menerima order.</div>
   </div>
   <div class="panel"><div class="title">Data kendaraan</div><div id="vehicleSummary" class="sub">Memuat data kendaraan…</div></div>
+  <div class="panel" id="driverPayoutPanel">
+   <div class="title">💳 Rekening Pencairan Driver</div>
+   <p class="sub">Isi rekening bank atau e-wallet yang digunakan Admin JOS untuk pencairan pendapatan Driver.</p>
+   <div class="field"><label for="driverPayoutMethod">Metode pencairan</label>
+    <select id="driverPayoutMethod"><option value="">Pilih metode pencairan</option><option value="Bank">Transfer Bank</option><option value="DANA">DANA</option><option value="OVO">OVO</option><option value="GoPay">GoPay</option><option value="ShopeePay">ShopeePay</option><option value="LinkAja">LinkAja</option></select>
+   </div>
+   <div class="field"><label for="driverPayoutName">Nama pemilik rekening / e-wallet</label><input id="driverPayoutName" type="text" autocomplete="name" placeholder="Sesuai nama pemilik rekening"></div>
+   <div class="field" id="driverPayoutBankField"><label for="driverPayoutBank">Nama bank (khusus transfer bank)</label><input id="driverPayoutBank" type="text" placeholder="Contoh: BCA, BRI, BNI, Mandiri"></div>
+   <div class="field"><label for="driverPayoutNumber">Nomor rekening / nomor e-wallet</label><input id="driverPayoutNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Masukkan nomor tujuan pencairan"></div>
+   <button class="btn" id="driverSavePayout" type="button">💾 Simpan rekening pencairan</button>
+   <div id="driverPayoutMsg" class="message" aria-live="polite"></div>
+   <div class="notice" style="margin-top:10px">Pastikan nama dan nomor tujuan pencairan sudah benar. Untuk perubahan rekening setelah tersimpan, hubungi Admin JOS.</div>
+  </div>
   <div class="panel" id="driverNotificationSettings">
    <div class="title">Notifikasi HP</div>
    <p class="sub">Aktifkan izin notifikasi agar pemberitahuan Driver dapat muncul di perangkat.</p>
@@ -157,7 +170,7 @@ async function loadApp(user){
  try{
   await completeRegistration(user);
   const [{data:profile,error:pe},{data:vehicles,error:ve}]=await Promise.all([
-   db.from("driver_profiles").select("full_name,phone,service_area,account_status").eq("user_id",user.id).maybeSingle(),
+   db.from("driver_profiles").select("full_name,phone,service_area,account_status,metode_pencairan,nama_pemilik_pencairan,bank_pencairan,nomor_pencairan").eq("user_id",user.id).maybeSingle(),
    db.from("driver_vehicles").select("vehicle_type,license_plate,verification_status,is_active").eq("driver_id",user.id).limit(5)
   ]);
   if(pe) throw pe;if(ve) throw ve;
@@ -182,6 +195,16 @@ async function loadApp(user){
   $("accountBadge").className="status "+(status==="approved"?"ok":"");
   const vehicle=vehicles?.[0];
   $("vehicleSummary").textContent=vehicle?names[vehicle.vehicle_type]+" • "+vehicle.license_plate+" • "+(vehicle.verification_status==="approved"?"Kendaraan disetujui":"Menunggu verifikasi kendaraan"):"Belum ada data kendaraan";
+  $("driverPayoutMethod").value=profile.metode_pencairan||"";
+  $("driverPayoutName").value=profile.nama_pemilik_pencairan||"";
+  $("driverPayoutBank").value=profile.bank_pencairan||"";
+  $("driverPayoutNumber").value=profile.nomor_pencairan||"";
+  const payoutSaved=!!(profile.metode_pencairan&&profile.nama_pemilik_pencairan&&profile.nomor_pencairan);
+  ["driverPayoutMethod","driverPayoutName","driverPayoutBank","driverPayoutNumber"].forEach(id=>$(id).disabled=payoutSaved);
+  $("driverSavePayout").classList.toggle("hidden",payoutSaved);
+  $("driverPayoutMsg").textContent=payoutSaved?"✓ Rekening pencairan tersimpan. Untuk perubahan rekening, hubungi Admin JOS.":"";
+  $("driverPayoutMsg").className=payoutSaved?"message show success":"message";
+  $("driverPayoutBankField").style.display=$("driverPayoutMethod").value==="Bank"?"":"none";
   $("profileDetails").innerHTML="<b>"+escapeHtml(profile.full_name)+"</b><br>WhatsApp: "+escapeHtml(profile.phone)+"<br>Area: "+escapeHtml(profile.service_area)+"<br>Status akun: "+escapeHtml(statusLabel(status))+"<br>Kendaraan: "+(vehicle?escapeHtml(names[vehicle.vehicle_type]||vehicle.vehicle_type)+"<br>Nomor polisi: "+escapeHtml(vehicle.license_plate):"Belum terdaftar");
   const profilePhoto=driverDocumentMap.profile_photo;
   if(profilePhoto?.storage_path){
@@ -374,6 +397,21 @@ $("uploadDocumentsButton").addEventListener("click",async()=>{
   documentMessage(uploaded+" dokumen berhasil diunggah"+(failed?", "+failed+" gagal. Lihat pesan merah tepat di bawah tiap dokumen untuk mengetahui penyebabnya.":"."),failed?"error":"success");
  }catch(err){documentMessage(err.message||"Upload gagal. Coba kembali.","error")}
  finally{btn.disabled=false;btn.textContent="Upload dokumen yang dipilih"}
+});
+$("driverPayoutMethod").addEventListener("change",()=>{$("driverPayoutBankField").style.display=$("driverPayoutMethod").value==="Bank"?"":"none"});
+$("driverSavePayout").addEventListener("click",async()=>{
+ const method=$("driverPayoutMethod").value.trim(),owner=$("driverPayoutName").value.trim(),bank=$("driverPayoutBank").value.trim(),number=$("driverPayoutNumber").value.trim(),button=$("driverSavePayout"),msg=$("driverPayoutMsg");
+ if(!currentDriverUser){msg.textContent="Sesi Driver tidak ditemukan. Silakan login kembali.";msg.className="message show error";return}
+ if(!method||!owner||!number){msg.textContent="Metode, nama pemilik, dan nomor tujuan pencairan wajib diisi.";msg.className="message show error";return}
+ if(method==="Bank"&&!bank){msg.textContent="Nama bank wajib diisi untuk transfer bank.";msg.className="message show error";return}
+ button.disabled=true;button.textContent="Menyimpan...";msg.textContent="Menyimpan rekening pencairan...";msg.className="message show";
+ try{
+  const {data,error}=await db.from("driver_profiles").update({metode_pencairan:method,nama_pemilik_pencairan:owner,bank_pencairan:method==="Bank"?bank:null,nomor_pencairan:number}).eq("user_id",currentDriverUser.id).select("user_id").single();
+  if(error)throw error;
+  ["driverPayoutMethod","driverPayoutName","driverPayoutBank","driverPayoutNumber"].forEach(id=>$(id).disabled=true);
+  button.classList.add("hidden");msg.textContent="✓ Rekening pencairan berhasil disimpan. Untuk perubahan rekening, hubungi Admin JOS.";msg.className="message show success";
+ }catch(error){msg.textContent="Gagal menyimpan rekening: "+(error.message||"Terjadi kesalahan.");msg.className="message show error"}
+ finally{button.disabled=false;button.textContent="💾 Simpan rekening pencairan"}
 });
 $("signOutButton").addEventListener("click",async()=>{currentDriverUser=null;await db.auth.signOut();$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden");showAuth("login")});
 $('driverEnablePush')?.addEventListener('click',enableDriverNotifications);
