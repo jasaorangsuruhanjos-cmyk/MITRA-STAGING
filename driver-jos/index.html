@@ -298,7 +298,9 @@ function renderDriverHistory(){
  const monthDate=driverDateFromKey(monthKey+"-01"),maxDay=new Date(monthDate.getFullYear(),monthDate.getMonth()+1,0).getDate();
  const day=Math.min(selected.getDate(),maxDay),chosen=new Date(monthDate.getFullYear(),monthDate.getMonth(),day);
  driverHistorySelectedDate=driverDateKey(chosen);
- const dayList=[];for(let i=6;i>=0;i--){const x=new Date(chosen);x.setDate(chosen.getDate()-i);if(x.getMonth()===chosen.getMonth())dayList.push(x)}
+ const dayList=[];for(let i=1;i<=maxDay;i++){dayList.push(new Date(monthDate.getFullYear(),monthDate.getMonth(),i))}
+ dates.innerHTML=dayList.map(x=>{const k=driverDateKey(x);return '<button type="button" class="'+(k===driverHistorySelectedDate?"active":"")+'" onclick="selectDriverHistoryDate(\\''+k+'\\')"><small>'+x.toLocaleDateString("id-ID",{weekday:"short"}).replace(".","")+'</small><b>'+x.getDate()+'</b><span>'+x.toLocaleDateString("id-ID",{month:"short"}).replace(".","")+'</span></button>'}).join("");
+ requestAnimationFrame(()=>{const active=dates.querySelector(".active");if(active)active.scrollIntoView({block:"nearest",inline:"center",behavior:"auto"})});
  dates.innerHTML=dayList.map(x=>{const k=driverDateKey(x);return '<button type="button" class="'+(k===driverHistorySelectedDate?"active":"")+'" onclick="selectDriverHistoryDate(\''+k+'\')"><small>'+x.toLocaleDateString("id-ID",{weekday:"short"}).replace(".","")+'</small><b>'+x.getDate()+'</b><span>'+x.toLocaleDateString("id-ID",{month:"short"}).replace(".","")+'</span></button>'}).join("");
  $("driverHistoryDayTitle").textContent=chosen.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  const rows=driverOrdersCache.history||[];
