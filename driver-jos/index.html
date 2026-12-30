@@ -144,7 +144,7 @@ body:not(.jos-driver-auth)>.wrap{padding-top:12px;margin-top:0}
    </div>
   </div>
   <div class="panel"><div class="row-between"><div class="title">Ringkasan Driver</div><span id="accountBadge" class="status">Menunggu verifikasi</span></div>
-   <div class="grid"><div class="stat"><small>Status akun</small><strong id="accountStatus">Menunggu</strong></div><div class="stat"><small>Status kerja</small><strong>Offline</strong></div><div class="stat"><small>Order selesai hari ini</small><strong id="driverTodayCount">0</strong></div><div class="stat"><small>Pendapatan selesai</small><strong id="driverEarnings">Rp0</strong></div></div>
+   <div class="grid"><div class="stat"><small>Status akun</small><strong id="accountStatus">Menunggu</strong></div><div class="stat"><small>Status kerja</small><strong id="driverWorkStatus">Offline</strong><button class="btn secondary" id="driverWorkToggle" type="button" style="margin-top:9px;padding:8px 10px;font-size:12px">Aktifkan status kerja</button><small id="driverWorkMessage" class="sub" style="display:block;margin-top:5px">Aktifkan untuk menerima pesanan.</small></div><div class="stat"><small>Order selesai hari ini</small><strong id="driverTodayCount">0</strong></div><div class="stat"><small>Pendapatan selesai</small><strong id="driverEarnings">Rp0</strong></div></div>
    <div id="driverApprovalNotice" class="notice" style="margin-top:13px">Akun Driver harus disetujui admin dan kendaraan diverifikasi sebelum menerima order.</div>
   </div>
   <div class="panel"><div class="title">Data kendaraan</div><div id="vehicleSummary" class="sub">Memuat data kendaraan…</div></div>
@@ -213,7 +213,7 @@ async function loadApp(user){
  try{
   await completeRegistration(user);
   const [{data:profile,error:pe},{data:vehicles,error:ve}]=await Promise.all([
-   db.from("driver_profiles").select("full_name,phone,service_area,account_status,metode_pencairan,nama_pemilik_pencairan,bank_pencairan,nomor_pencairan").eq("user_id",user.id).maybeSingle(),
+   db.from("driver_profiles").select("full_name,phone,service_area,account_status,work_status,metode_pencairan,nama_pemilik_pencairan,bank_pencairan,nomor_pencairan").eq("user_id",user.id).maybeSingle(),
    db.from("driver_vehicles").select("vehicle_type,license_plate,verification_status,is_active").eq("driver_id",user.id).limit(5)
   ]);
   if(pe) throw pe;if(ve) throw ve;
@@ -236,6 +236,12 @@ async function loadApp(user){
   $("accountStatus").textContent=status==="approved"?"Disetujui":status==="rejected"?"Ditolak":status==="suspended"?"Ditangguhkan":"Menunggu";
   $("accountBadge").textContent=status==="approved"?"Akun disetujui":"Menunggu verifikasi";
   $("accountBadge").className="status "+(status==="approved"?"ok":"");
+  const workStatus=profile.work_status||"offline";
+  $("driverWorkStatus").textContent=workStatus==="online"?"Online":"Offline";
+  $("driverWorkToggle").textContent=workStatus==="online"?"Nonaktifkan status kerja":"Aktifkan status kerja";
+  $("driverWorkMessage").textContent=workStatus==="online"?"Anda sedang online dan dapat menerima pesanan.":"Aktifkan untuk mulai menerima pesanan.";
+  $("driverWorkToggle").disabled=status!=="approved"||!vehicles?.some(v=>v.verification_status==="approved"&&v.is_active);
+  if($("driverWorkToggle").disabled)$("driverWorkMessage").textContent=status!=="approved"?"Akun harus disetujui admin terlebih dahulu.":"Kendaraan harus disetujui admin terlebih dahulu.";
   const vehicle=vehicles?.[0];
   $("vehicleSummary").textContent=vehicle?names[vehicle.vehicle_type]+" • "+vehicle.license_plate+" • "+(vehicle.verification_status==="approved"?"Kendaraan disetujui":"Menunggu verifikasi kendaraan"):"Belum ada data kendaraan";
   $("driverPayoutMethod").value=profile.metode_pencairan||"";
@@ -491,6 +497,26 @@ $("driverSavePayout").addEventListener("click",async()=>{
  }catch(error){msg.textContent="Gagal menyimpan rekening: "+(error.message||"Terjadi kesalahan.");msg.className="message show error"}
  finally{button.disabled=false;button.textContent="💾 Simpan rekening pencairan"}
 });
+$("driverWorkToggle").addEventListener("click",async()=>{
+ const button=$("driverWorkToggle"),message=$("driverWorkMessage");
+ if(!currentDriverUser){message.textContent="Silakan login kembali.";return}
+ button.disabled=true;message.textContent="Memperbarui status kerja...";
+ try{
+  const {data:profile,error:pe}=await db.from("driver_profiles").select("account_status,work_status").eq("user_id",currentDriverUser.id).single();
+  if(pe)throw pe;
+  if(profile.account_status!=="approved")throw new Error("Akun Driver belum disetujui admin.");
+  const {data:vehicles,error:ve}=await db.from("driver_vehicles").select("verification_status,is_active").eq("driver_id",currentDriverUser.id);
+  if(ve)throw ve;
+  if(!vehicles?.some(v=>v.verification_status==="approved"&&v.is_active))throw new Error("Kendaraan belum disetujui admin.");
+  const next=profile.work_status==="online"?"offline":"online";
+  const {error}=await db.from("driver_profiles").update({work_status:next,updated_at:new Date().toISOString()}).eq("user_id",currentDriverUser.id);
+  if(error)throw error;
+  $("driverWorkStatus").textContent=next==="online"?"Online":"Offline";
+  button.textContent=next==="online"?"Nonaktifkan status kerja":"Aktifkan status kerja";
+  message.textContent=next==="online"?"Anda sedang online dan dapat menerima pesanan.":"Status kerja nonaktif. Anda tidak menerima pesanan baru.";
+ }catch(error){message.textContent=error.message||"Gagal memperbarui status kerja."}
+ finally{button.disabled=false}
+});
 $("signOutButton").addEventListener("click",async()=>{currentDriverUser=null;await db.auth.signOut();$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden");showAuth("login")});
 $('driverEnablePush')?.addEventListener('click',enableDriverNotifications);
 async function enableDriverNotifications(){
@@ -521,7 +547,7 @@ async function enableDriverNotifications(){
   if(button)button.textContent='🔔 Aktifkan notifikasi di HP';
  }finally{if(button)button.disabled=false}
 }
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));if(btn.dataset.page==="inbox")loadDriverNotifications();if(["availableOrders","currentOrders","history"].includes(btn.dataset.page))loadDriverOrders();window.scrollTo({top:0,behavior:"smooth"})}));
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));if(btn.dataset.page==="inbox")loadDriverNotifications();if(["availableOrders","currentOrders","history"].includes(btn.dataset.page))loadDriverOrders();if(btn.dataset.page==="history"){const now=new Date();driverHistorySelectedDate=driverDateKey(now);driverHistorySelectedMonth=driverHistorySelectedDate.slice(0,7);renderDriverHistory();}window.scrollTo({top:0,behavior:"smooth"})}));
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp(session.user);else showAuth("login");db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden")}})})();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261230-2025",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>console.warn("SW staging:",e)));
 </script>
