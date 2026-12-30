@@ -300,7 +300,7 @@ function renderDriverHistory(){
  const day=Math.min(selected.getDate(),maxDay),chosen=new Date(monthDate.getFullYear(),monthDate.getMonth(),day);
  driverHistorySelectedDate=driverDateKey(chosen);
  const dayList=[];for(let i=1;i<=maxDay;i++){dayList.push(new Date(monthDate.getFullYear(),monthDate.getMonth(),i))}
- dates.innerHTML=dayList.map(x=>{const k=driverDateKey(x);return '<button type="button" class="'+(k===driverHistorySelectedDate?"active":"")+'" onclick="selectDriverHistoryDate(\''+k+'\')"><small>'+x.toLocaleDateString("id-ID",{weekday:"short"}).replace(".","")+'</small><b>'+x.getDate()+'</b><span>'+x.toLocaleDateString("id-ID",{month:"short"}).replace(".","")+'</span></button>'}).join(""); $("driverHistoryDayTitle").textContent=chosen.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ dates.innerHTML=dayList.map(x=>{const k=driverDateKey(x);return '<button type="button" class="'+(k===driverHistorySelectedDate?"active":"")+'" onclick="selectDriverHistoryDate(\''+k+'\')"><small>'+x.toLocaleDateString("id-ID",{weekday:"short"}).replace(".","")+'</small><b>'+x.getDate()+'</b><span>'+x.toLocaleDateString("id-ID",{month:"short"}).replace(".","")+'</span></button>'}).join(""); $("driverHistoryDayTitle").textContent=chosen.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}); requestAnimationFrame(()=>{const active=dates.querySelector(".active");if(active)active.scrollIntoView({block:"nearest",inline:"center",behavior:"auto"})});
  const rows=driverOrdersCache.history||[];
  const dayRows=rows.filter(o=>driverDateKey(new Date(driverHistoryDate(o)))===driverHistorySelectedDate);
  const doneDay=dayRows.filter(o=>o.status==="completed");
@@ -342,8 +342,6 @@ async function loadDriverOrders(){
   renderDriverHistory();
   const today=new Date().toLocaleDateString('en-CA');
   const completedToday=driverOrdersCache.history.filter(o=>o.status==='completed'&&new Date(o.completed_at||o.updated_at).toLocaleDateString('en-CA')===today);
-  $('driverTodayCount').textContent=String(completedToday.length);
-  $('driverEarnings').textContent=moneyRp(driverOrdersCache.history.filter(o=>o.status==='completed').reduce((sum,o)=>sum+Number(o.price_amount||0),0));
  }catch(e){
   availableBox.innerHTML='<div class="notice">Pesanan belum dapat dimuat: '+escapeHtml(e.message)+'</div>';
   currentBox.innerHTML='<div class="empty">Gagal memuat pesanan aktif.</div>';
