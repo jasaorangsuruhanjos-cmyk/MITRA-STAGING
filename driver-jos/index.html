@@ -80,6 +80,13 @@ body:not(.jos-driver-auth)>.wrap{padding-top:12px;margin-top:0}
 .driver-history-list .empty{margin:28px 0;padding:26px 14px}
 @media(max-width:360px){.driver-history-summary{gap:8px;padding:13px 9px}.driver-history-summary small{font-size:11px}.driver-history-summary strong{font-size:19px}.driver-history-transactions h3{font-size:12px}}
 </style>
+<style id="driver-work-emphasis">
+.driver-work-stat{border:2px solid #15803d!important;background:linear-gradient(145deg,#e2f8e9,#f3fff6)!important;box-shadow:0 5px 16px rgba(21,128,61,.13)}
+#driverWorkToggle{display:block;width:100%;margin-top:14px!important;padding:13px 10px!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#087b42,#16a05b)!important;color:#fff!important;font-size:13px!important;font-weight:900!important;line-height:1.3;box-shadow:0 4px 0 #075d32,0 7px 15px rgba(10,110,57,.22);white-space:normal}
+#driverWorkToggle:active{transform:translateY(2px);box-shadow:0 2px 0 #075d32}
+#driverWorkToggle:disabled{opacity:.55;box-shadow:none}
+.driver-work-message{font-size:12px!important;line-height:1.45!important;margin-top:11px!important;color:#245b3d!important}
+</style>
 </head>
 <body class="jos-driver-auth">
 <header class="top"><div class="topline"><div class="brand">JOS <span style="font-weight:500">• Driver</span></div><a class="pill" href="../index.html" style="color:#fff;text-decoration:none;font-weight:800">👷 Beralih ke Dashboard Mitra</a></div><h1 id="welcomeTitle">Selamat datang, Driver JOS</h1><p>Bersama JOS, semua pasti beres!</p></header>
@@ -144,7 +151,7 @@ body:not(.jos-driver-auth)>.wrap{padding-top:12px;margin-top:0}
    </div>
   </div>
   <div class="panel"><div class="row-between"><div class="title">Ringkasan Driver</div><span id="accountBadge" class="status">Menunggu verifikasi</span></div>
-   <div class="grid"><div class="stat"><small>Status akun</small><strong id="accountStatus">Menunggu</strong></div><div class="stat"><small>Status kerja</small><strong id="driverWorkStatus">Offline</strong><button class="btn secondary" id="driverWorkToggle" type="button" style="margin-top:9px;padding:8px 10px;font-size:12px">Aktifkan status kerja</button><small id="driverWorkMessage" class="sub" style="display:block;margin-top:5px">Aktifkan untuk menerima pesanan.</small></div><div class="stat"><small>Order selesai hari ini</small><strong id="driverTodayCount">0</strong></div><div class="stat"><small>Pendapatan selesai</small><strong id="driverEarnings">Rp0</strong></div></div>
+   <div class="grid"><div class="stat"><small>Status akun</small><strong id="accountStatus">Menunggu</strong></div><div class="stat driver-work-stat"><small>Status kerja</small><strong id="driverWorkStatus">Offline</strong><button class="btn" id="driverWorkToggle" type="button">🟢 AKTIFKAN STATUS KERJA</button><small id="driverWorkMessage" class="sub driver-work-message">Aktifkan agar Driver siap menerima pesanan.</small></div></div>
    <div id="driverApprovalNotice" class="notice" style="margin-top:13px">Akun Driver harus disetujui admin dan kendaraan diverifikasi sebelum menerima order.</div>
   </div>
   <div class="panel"><div class="title">Data kendaraan</div><div id="vehicleSummary" class="sub">Memuat data kendaraan…</div></div>
