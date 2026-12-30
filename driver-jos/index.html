@@ -39,6 +39,7 @@ body.jos-driver-auth #authPanel .auth-switch{justify-content:space-between;text-
   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" required minlength="6"></div>
   <button class="btn" type="submit" id="loginButton">Masuk</button>
  </form>
+ <button class="link" type="button" id="resendConfirmButton" style="display:block;margin-top:14px">Kirim ulang email verifikasi</button>
  <form id="registerForm" class="hidden">
   <div class="field"><label>Nama lengkap</label><input id="regName" autocomplete="name" placeholder="Nama sesuai identitas" required maxlength="100"></div>
   <div class="field"><label>Nomor WhatsApp</label><input id="regPhone" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required maxlength="20"></div>
@@ -249,6 +250,18 @@ $("registerForm").addEventListener("submit",async e=>{
   else{message("Pendaftaran akun berhasil. Silakan cek email untuk verifikasi, lalu masuk kembali. Data pendaftaran tersimpan pada akun Anda.","success");showAuth("login")}
  }catch(err){message(err.message||"Pendaftaran gagal. Coba kembali.","error")}
  finally{setBusy(btn,false,"Daftar sebagai Driver")}
+});
+$("resendConfirmButton").addEventListener("click",async()=>{
+ clearMessage();
+ const email=$("loginEmail").value.trim();
+ if(!email){message("Masukkan email Driver pada kolom Email terlebih dahulu.","error");$("loginEmail").focus();return}
+ const btn=$("resendConfirmButton");btn.disabled=true;btn.textContent="Mengirim...";
+ try{
+  const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://jasaorangsuruhanjos-cmyk.github.io/MITRA-STAGING/driver-jos/"}});
+  if(error)throw error;
+  message("Permintaan email verifikasi sudah dikirim. Periksa Kotak Masuk, Spam, dan Promosi.","success");
+ }catch(err){message(err.message||"Email verifikasi belum dapat dikirim. Coba lagi nanti.","error")}
+ finally{btn.disabled=false;btn.textContent="Kirim ulang email verifikasi"}
 });
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();clearMessage();const btn=$("loginButton");setBusy(btn,true,"Masuk");
