@@ -48,7 +48,39 @@ body.jos-driver-auth #authPanel .auth-switch{justify-content:space-between;text-
 </style><style id="jos-driver-remove-dashboard-header">
 body:not(.jos-driver-auth)>.top{display:none!important}
 body:not(.jos-driver-auth)>.wrap{padding-top:12px;margin-top:0}
-</style></head>
+</style><style id="driver-history-style">
+#history.page{display:flex;flex-direction:column;min-height:calc(100dvh - 86px)}
+#history.page>.driver-history-panel{flex:1;display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 105px);padding:17px;margin:8px 0 0}
+.driver-history-heading{text-align:center;padding:3px 0 5px}
+.driver-history-heading>div{color:#ef5a24;font-size:18px;font-weight:900;margin-bottom:4px}
+.driver-history-heading h2{font-size:17px;line-height:1.35;margin:0;color:#20252b}
+.driver-history-months{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;border-bottom:3px solid #ef5a24;scrollbar-width:none}
+.driver-history-months::-webkit-scrollbar,.driver-history-dates::-webkit-scrollbar{display:none}
+.driver-history-months button{flex:0 0 auto;border:1px solid #e1e3e6;border-radius:28px;background:#f5f6f8;color:#30343a;padding:12px 17px;font:inherit;font-size:12px;font-weight:850}
+.driver-history-months button.active{background:#ef5424;border-color:#ef5424;color:#fff}
+.driver-history-dates{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.driver-history-dates button{flex:0 0 57px;min-width:57px;border:1px solid #e1e3e6;border-radius:11px;background:#fff;padding:8px 4px;display:flex;flex-direction:column;align-items:center;box-shadow:0 1px 2px #00000008}
+.driver-history-dates button small,.driver-history-dates button span{font-size:10px;color:#777}
+.driver-history-dates button b{font-size:18px;color:#20252b;margin:3px 0}
+.driver-history-dates button.active{background:#ef5424;border-color:#ef5424;box-shadow:0 4px 10px #ef542433}
+.driver-history-dates button.active small,.driver-history-dates button.active span,.driver-history-dates button.active b{color:#fff}
+.driver-history-summary{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:11px;align-items:center;background:linear-gradient(135deg,#fff0e6,#fff8f3);border:1px solid #ffddca;border-radius:17px;padding:15px 12px;margin:5px 0 8px}
+.driver-history-summary>div{min-width:0}
+.driver-history-summary small{display:block;font-size:12px;line-height:1.35;font-weight:800;color:#292929;min-height:33px}
+.driver-history-summary strong{display:block;font-size:clamp(19px,5.2vw,26px);line-height:1.25;color:#171717;margin:8px 0 5px;overflow-wrap:anywhere}
+.driver-history-summary span{display:block;font-size:11px;line-height:1.4;color:#727272}
+.driver-history-summary i{width:1px;height:76px;background:#e5c9b9}
+.driver-history-summary small span{display:inline;color:#ef5a24;font-size:15px;margin-right:4px}
+.driver-history-transactions{flex:1;min-height:230px;border:1px solid #e7e7eb;border-radius:15px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.driver-history-transactions header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 11px;background:#faf9fb;border-bottom:1px solid #ececf0}
+.driver-history-transactions h3{font-size:13px;margin:0;color:#222}
+.driver-history-transactions header span{font-size:10px;color:#ef5424;font-weight:800;white-space:nowrap}
+.driver-history-list{padding:5px 10px;flex:1}
+.driver-history-list .order{margin:8px 0;padding:11px;border:1px solid #ededed;border-radius:11px;box-shadow:none}
+.driver-history-list .empty{margin:28px 0;padding:26px 14px}
+@media(max-width:360px){.driver-history-summary{gap:8px;padding:13px 9px}.driver-history-summary small{font-size:11px}.driver-history-summary strong{font-size:19px}.driver-history-transactions h3{font-size:12px}}
+</style>
+</head>
 <body class="jos-driver-auth">
 <header class="top"><div class="topline"><div class="brand">JOS <span style="font-weight:500">• Driver</span></div><a class="pill" href="../index.html" style="color:#fff;text-decoration:none;font-weight:800">👷 Beralih ke Dashboard Mitra</a></div><h1 id="welcomeTitle">Selamat datang, Driver JOS</h1><p>Bersama JOS, semua pasti beres!</p></header>
 <div id="driverApprovalToast" class="approval-toast" role="status" aria-live="polite">Selamat! Dokumen yang kamu upload telah lulus verifikasi.</div>
@@ -83,7 +115,18 @@ body:not(.jos-driver-auth)>.wrap{padding-top:12px;margin-top:0}
    <button class="btn secondary driver-reload" type="button" onclick="loadDriverOrders()">↻ Muat ulang</button>
   </div>
  </section>
- <section id="history" class="page hidden"><div class="panel driver-page-panel"><div class="row-between"><div class="title">Riwayat</div></div><div id="driverHistoryList"><div class="empty">Memuat riwayat...</div></div><button class="btn secondary driver-reload" type="button" onclick="loadDriverOrders()">↻ Muat ulang</button></div></section>
+ <section id="history" class="page hidden"><div class="panel driver-page-panel driver-history-panel">
+ <div class="driver-history-heading"><div>Hari</div><h2 id="driverHistoryDayTitle">Memuat tanggal...</h2></div>
+ <div id="driverHistoryMonths" class="driver-history-months" aria-label="Pilih bulan riwayat"></div>
+ <div id="driverHistoryDates" class="driver-history-dates" aria-label="Pilih tanggal riwayat"></div>
+ <div class="driver-history-summary">
+  <div><small>Total Pendapatan Hari Ini</small><strong id="driverHistoryDayIncome">Rp0</strong><span><b id="driverHistoryDayCount">0</b> Pesanan Selesai</span></div>
+  <i></i>
+  <div><small><span>▣</span> Total Pendapatan Bulan Ini</small><strong id="driverHistoryMonthIncome">Rp0</strong><span id="driverHistoryMonthPeriod">Periode: -</span></div>
+ </div>
+ <section class="driver-history-transactions"><header><h3 id="driverHistoryTransactionTitle">Riwayat Transaksi</h3><span id="driverHistoryTransactionCount">0 transaksi</span></header><div id="driverHistoryList" class="driver-history-list"><div class="empty">Memuat riwayat...</div></div></section>
+ <button class="btn secondary driver-reload" type="button" onclick="loadDriverOrders()">↻ Muat ulang</button>
+ </div></section>
  <section id="currentOrders" class="page hidden"><div class="panel driver-page-panel"><div class="row-between"><div class="title">Pesanan Saya</div></div><div id="currentOrderList"><div class="empty">Memuat pesanan aktif...</div></div><button class="btn secondary driver-reload" type="button" onclick="loadDriverOrders()">↻ Muat ulang</button></div></section>
  <section id="inbox" class="page hidden"><div class="panel driver-page-panel"><div class="row-between"><div class="title">Kotak Masuk</div></div><div id="driverInboxList"><div class="empty">Memuat notifikasi...</div></div><button class="btn secondary driver-reload" type="button" onclick="loadDriverNotifications()">↻ Muat ulang</button></div></section>
  <section id="account" class="page hidden">
@@ -239,6 +282,42 @@ function renderAvailableDriverOrders(){
  const rows=driverOrdersCache.available||[];
  box.innerHTML=rows.length?rows.map(o=>orderCard(o,'available')).join(''):'<div class="empty"><div class="emoji">📥</div><b>Belum ada pesanan tersedia</b><p>Pesanan baru akan muncul di sini setelah Admin JOS menerbitkannya.</p></div>';
 }
+let driverHistorySelectedDate=null,driverHistorySelectedMonth=null;
+function driverDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function driverDateFromKey(k){const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d,0,0,0,0)}
+function driverHistoryDate(o){return o.completed_at||o.updated_at||o.created_at}
+function renderDriverHistory(){
+ const today=new Date(),todayKey=driverDateKey(today);
+ if(!driverHistorySelectedDate)driverHistorySelectedDate=todayKey;
+ if(!driverHistorySelectedMonth)driverHistorySelectedMonth=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0");
+ const selected=driverDateFromKey(driverHistorySelectedDate),monthKey=driverHistorySelectedMonth;
+ const months=$("driverHistoryMonths"),dates=$("driverHistoryDates");
+ const monthStart=new Date(today.getFullYear(),today.getMonth()-2,1);
+ const monthItems=[];for(let i=0;i<3;i++){const x=new Date(monthStart.getFullYear(),monthStart.getMonth()+i,1);monthItems.push(x)}
+ months.innerHTML=monthItems.map(x=>{const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");return '<button type="button" class="'+(k===monthKey?"active":"")+'" onclick="selectDriverHistoryMonth(\''+k+'\')">'+x.toLocaleDateString("id-ID",{month:"long",year:"numeric"})+'</button>'}).join("");
+ const monthDate=driverDateFromKey(monthKey+"-01"),maxDay=new Date(monthDate.getFullYear(),monthDate.getMonth()+1,0).getDate();
+ const day=Math.min(selected.getDate(),maxDay),chosen=new Date(monthDate.getFullYear(),monthDate.getMonth(),day);
+ driverHistorySelectedDate=driverDateKey(chosen);
+ const dayList=[];for(let i=6;i>=0;i--){const x=new Date(chosen);x.setDate(chosen.getDate()-i);if(x.getMonth()===chosen.getMonth())dayList.push(x)}
+ dates.innerHTML=dayList.map(x=>{const k=driverDateKey(x);return '<button type="button" class="'+(k===driverHistorySelectedDate?"active":"")+'" onclick="selectDriverHistoryDate(\''+k+'\')"><small>'+x.toLocaleDateString("id-ID",{weekday:"short"}).replace(".","")+'</small><b>'+x.getDate()+'</b><span>'+x.toLocaleDateString("id-ID",{month:"short"}).replace(".","")+'</span></button>'}).join("");
+ $("driverHistoryDayTitle").textContent=chosen.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const rows=driverOrdersCache.history||[];
+ const dayRows=rows.filter(o=>driverDateKey(new Date(driverHistoryDate(o)))===driverHistorySelectedDate);
+ const doneDay=dayRows.filter(o=>o.status==="completed");
+ const monthRows=rows.filter(o=>{const dt=new Date(driverHistoryDate(o));return dt.getFullYear()===chosen.getFullYear()&&dt.getMonth()===chosen.getMonth()&&o.status==="completed"});
+ const sum=arr=>arr.reduce((n,o)=>n+Number(o.price_amount||0),0);
+ $("driverHistoryDayIncome").textContent=moneyRp(sum(doneDay));
+ $("driverHistoryDayCount").textContent=String(doneDay.length);
+ $("driverHistoryMonthIncome").textContent=moneyRp(sum(monthRows));
+ $("driverHistoryMonthPeriod").textContent="Periode: "+chosen.toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+ const short=chosen.toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"}).replace(".","");
+ $("driverHistoryTransactionTitle").textContent="Riwayat Transaksi ("+short+")";
+ $("driverHistoryTransactionCount").textContent=dayRows.length+" transaksi";
+ const box=$("driverHistoryList");
+ box.innerHTML=dayRows.length?dayRows.map(o=>orderCard(o,"history")).join():'<div class="empty"><div class="emoji">🗂️</div><b>Tidak ada transaksi pada tanggal ini</b><p>Pilih tanggal lain untuk melihat riwayat pekerjaan pada hari tersebut.</p></div>';
+}
+function selectDriverHistoryMonth(key){driverHistorySelectedMonth=key;const old=driverDateFromKey(driverHistorySelectedDate||driverDateKey(new Date()));driverHistorySelectedDate=key+"-"+String(old.getDate()).padStart(2,"0");renderDriverHistory()}
+function selectDriverHistoryDate(key){driverHistorySelectedDate=key;driverHistorySelectedMonth=key.slice(0,7);renderDriverHistory()}
 async function loadDriverOrders(){
  if(!currentDriverUser)return;
  const availableBox=$('availableOrderList'),currentBox=$('currentOrderList'),historyBox=$('driverHistoryList');
@@ -260,7 +339,7 @@ async function loadDriverOrders(){
   driverOrdersCache={available:a.data||[],current:(c.data||[]).map(o=>({...o,...detailMap[o.id]})),history:(h.data||[]).map(o=>({...o,...detailMap[o.id]}))};
   renderAvailableDriverOrders();
   currentBox.innerHTML=driverOrdersCache.current.length?driverOrdersCache.current.map(o=>orderCard(o,'current')).join(''):'<div class="empty"><b>Belum ada pesanan yang diambil</b><p>Pesanan yang kamu terima akan muncul di sini.</p></div>';
-  historyBox.innerHTML=driverOrdersCache.history.length?driverOrdersCache.history.map(o=>orderCard(o,'history')).join(''):'<div class="empty"><b>Belum ada riwayat pekerjaan</b><p>Pekerjaan selesai dan pesanan yang dibatalkan akan tercatat di sini.</p></div>';
+  renderDriverHistory();
   const today=new Date().toLocaleDateString('en-CA');
   const completedToday=driverOrdersCache.history.filter(o=>o.status==='completed'&&new Date(o.completed_at||o.updated_at).toLocaleDateString('en-CA')===today);
   $('driverTodayCount').textContent=String(completedToday.length);
