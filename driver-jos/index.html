@@ -88,6 +88,10 @@ body:not(.jos-driver-auth)>.wrap{padding-top:12px;margin-top:0}
 .driver-work-message{font-size:12px!important;line-height:1.45!important;margin-top:11px!important;color:#245b3d!important}
 </style>
 
+<style id="driver-apk-permission-ui">
+/* Pengaturan notifikasi hanya tersedia di APK; website tidak menampilkan kontrol izin HP. */
+body.driver-web #driverNotificationSettings{display:none!important}
+</style>
 </head>
 <body class="jos-driver-auth">
 <header class="top"><div class="topline"><div class="brand">JOS <span style="font-weight:500">• Driver</span></div><a class="pill" href="../index.html" style="color:#fff;text-decoration:none;font-weight:800">👷 Beralih ke Dashboard Mitra</a></div><h1 id="welcomeTitle">Selamat datang, Driver JOS</h1><p>Bersama JOS, semua pasti beres!</p></header>
@@ -185,6 +189,10 @@ const SUPABASE_URL="https://aqhfkcdglfijdtsgyzmq.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Ymh1RsVe9Ba9No27l58jGA_hpD04lSw";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
+const driverIsNativeApk=!!(window.JOSAndroid);
+document.documentElement.classList.toggle("driver-native-apk",driverIsNativeApk);
+document.documentElement.classList.toggle("driver-web",!driverIsNativeApk);
+
 let authMode="login";
 let currentDriverUser=null;
 let driverDocumentMap={};
@@ -211,6 +219,30 @@ async function completeRegistration(user){
   const {error}=await db.from("driver_vehicles").insert({driver_id:user.id,vehicle_type:meta.vehicle_type,license_plate:meta.license_plate,verification_status:"pending",is_active:false});
   if(error) throw error;
  }
+}
+
+async function requestDriverApkPermissionsOnce(){
+ if(!window.JOSAndroid)return;
+ // Lokasi: periksa status terlebih dahulu agar dialog tidak muncul lagi setelah diizinkan.
+ try{
+  let locationState="prompt";
+  if(navigator.permissions?.query){
+   try{const p=await navigator.permissions.query({name:"geolocation"});locationState=p.state;}catch(_){}
+  }
+  if(locationState!=="granted"&&navigator.geolocation){
+   await new Promise(resolve=>{
+    navigator.geolocation.getCurrentPosition(()=>resolve(),()=>resolve(),{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+   });
+  }
+ }catch(error){console.warn("Izin lokasi Driver:",error)}
+ // Notifikasi Android: native dialog hanya diminta jika izin belum aktif.
+ try{
+  if(typeof window.JOSAndroid.areNotificationsEnabled==="function"&&
+     typeof window.JOSAndroid.requestNotifications==="function"&&
+     !window.JOSAndroid.areNotificationsEnabled()){
+   window.JOSAndroid.requestNotifications();
+  }
+ }catch(error){console.warn("Izin notifikasi Driver:",error)}
 }
 async function loadApp(user){
  document.body.classList.remove("jos-driver-auth");
@@ -257,6 +289,7 @@ async function loadApp(user){
   }else{$("driverProfilePhoto").style.display="none";$("driverAvatarFallback").style.display="flex"}
 
   await Promise.all([loadDriverOrders(),loadDriverNotifications()]);
+  if(window.JOSAndroid)requestDriverApkPermissionsOnce();
  }catch(e){console.error(e);$("profileDetails").textContent="Data belum dapat dimuat: "+(e.message||"Kesalahan koneksi")}
 }
 
