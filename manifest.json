@@ -1,8 +1,8 @@
 {
   "id": "./jos-mitra-staging-v1",
-  "name": "JOS Mitra",
-  "short_name": "JOS Mitra",
-  "description": "Aplikasi khusus Mitra JOS",
+  "name": "JOS Mitra & Driver • Staging",
+  "short_name": "JOS Mitra/Driver",
+  "description": "Portal gabungan untuk masuk ke dashboard Mitra atau Driver JOS staging.",
   "start_url": "./index.html?launch=jos-mitra-staging-v1",
   "scope": "./",
   "display": "standalone",
