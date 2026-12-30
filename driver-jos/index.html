@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="topline"><div class="brand">JOS <span style="font-weight:500">• Driver</span></div><span class="pill">STAGING</span></div><h1 id="welcomeTitle">Selamat datang, Driver JOS</h1><p>Bersama JOS, semua pasti beres!</p></header>
+<header class="top"><div class="topline"><div class="brand">JOS <span style="font-weight:500">• Driver</span></div><a class="pill" href="../index.html" style="color:#fff;text-decoration:none;font-weight:800">👷 Beralih ke Dashboard Mitra</a></div><h1 id="welcomeTitle">Selamat datang, Driver JOS</h1><p>Bersama JOS, semua pasti beres!</p></header>
 <div id="driverApprovalToast" class="approval-toast" role="status" aria-live="polite">Selamat! Dokumen yang kamu upload telah lulus verifikasi.</div>
 <main class="wrap">
 <section id="authPanel" class="panel">
@@ -306,6 +306,6 @@ $("uploadDocumentsButton").addEventListener("click",async()=>{
 $("signOutButton").addEventListener("click",async()=>{currentDriverUser=null;await db.auth.signOut();$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden");showAuth("login")});
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));if(btn.dataset.page==="inbox")loadDriverNotifications();if(["availableOrders","currentOrders","history"].includes(btn.dataset.page))loadDriverOrders();window.scrollTo({top:0,behavior:"smooth"})}));
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp(session.user);else showAuth("login");db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden")}})})();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261230-2005",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>console.warn("SW staging:",e)));
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261230-2025",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>console.warn("SW staging:",e)));
 </script>
 </body></html>
