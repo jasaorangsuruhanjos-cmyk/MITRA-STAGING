@@ -66,8 +66,8 @@
 <nav class="tabs hidden" id="bottomNav"><button class="tab active" data-page="availableOrders"><span class="ico">📥</span>Daftar Pesanan</button><button class="tab" data-page="history"><span class="ico">📊</span>Riwayat</button><button class="tab" data-page="currentOrders"><span class="ico">📦</span>Pesanan</button><button class="tab" data-page="inbox"><span class="ico">💬</span><span>Kotak Masuk <small id="driverUnreadBadge" style="display:none;background:#dc3545;color:white;border-radius:10px;padding:1px 5px;font-size:10px">0</small></span></button><button class="tab" data-page="account"><span class="ico">👤</span>Akun</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://szuerkvchapsciccpeyp.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_OJw4fmAHQvRWbRJKCRtg4Q_VW6oGN-P";
+const SUPABASE_URL="https://aqhfkcdglfijdtsgyzmq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Ymh1RsVe9Ba9No27l58jGA_hpD04lSw";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 let authMode="login";
@@ -306,6 +306,6 @@ $("uploadDocumentsButton").addEventListener("click",async()=>{
 $("signOutButton").addEventListener("click",async()=>{currentDriverUser=null;await db.auth.signOut();$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden");showAuth("login")});
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));if(btn.dataset.page==="inbox")loadDriverNotifications();if(["availableOrders","currentOrders","history"].includes(btn.dataset.page))loadDriverOrders();window.scrollTo({top:0,behavior:"smooth"})}));
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp(session.user);else showAuth("login");db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden")}})})();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261229-1935",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>console.warn("SW staging:",e)));
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261230-2005",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>console.warn("SW staging:",e)));
 </script>
 </body></html>
