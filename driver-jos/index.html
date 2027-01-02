@@ -601,7 +601,7 @@ function josDriverShowDemoOrder(){
  if(!modal)return;
  result.style.display='none';result.textContent='';
  modal.classList.add('show');
- try{const a=new Audio('https://mitra.jasaorangsuruhan.my.id/jos-order-alert.mp3');a.volume=1;a.preload='auto';a.play().catch(()=>{});}catch(e){}
+ try{const a=new Audio('../jos-order-alert.mp3?v=20270102');a.volume=1;a.preload='auto';a.play().catch(()=>{});}catch(e){}
 }
 function josDriverDemoOrderChoice(choice){
  const result=document.getElementById('josDriverDemoOrderResult');
