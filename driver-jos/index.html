@@ -176,6 +176,7 @@ html.driver-web #driverNotificationSettings{display:none!important}
    <p class="sub">Aktifkan izin notifikasi agar pemberitahuan Driver dapat muncul di perangkat.</p>
    <button class="btn" id="driverEnablePush" type="button">🔔 Aktifkan notifikasi di HP</button>
    <div id="driverPushMsg" class="message" aria-live="polite"></div>
+<button class="btn" style="margin-top:12px;background:#0b6fba" type="button" onclick="josDriverShowDemoOrder()">🔔 Demo Pesanan Masuk</button><p class="sub" style="margin:7px 0 0">Lihat simulasi pesanan tanpa membuat order sungguhan.</p>
   </div>
   <div class="panel"><div class="row-between"><div class="title">Kelengkapan Dokumen</div><span id="docCount" class="status">0/7</span></div><p class="sub">Unggah foto yang jelas. Semua dokumen disimpan secara privat dan hanya dapat diakses oleh akun Driver pemiliknya.</p><div class="doc-list" id="documentList"><div class="doc-item"><label for="doc-profile_photo">Foto profil</label><input id="doc-profile_photo" type="file" accept="image/jpeg,image/png,image/webp" capture="user"><div class="doc-state" id="state-profile_photo">Belum diunggah</div></div><div class="doc-item"><label for="doc-ktp">Foto KTP</label><input id="doc-ktp" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-ktp">Belum diunggah</div></div><div class="doc-item"><label for="doc-sim">Foto SIM</label><input id="doc-sim" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-sim">Belum diunggah</div></div><div class="doc-item"><label for="doc-stnk">Foto STNK</label><input id="doc-stnk" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-stnk">Belum diunggah</div></div><div class="doc-item"><label for="doc-selfie_ktp">Selfie bersama KTP</label><input id="doc-selfie_ktp" type="file" accept="image/jpeg,image/png,image/webp" capture="user"><div class="doc-state" id="state-selfie_ktp">Belum diunggah</div></div><div class="doc-item"><label for="doc-vehicle_front">Foto kendaraan tampak depan</label><input id="doc-vehicle_front" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-vehicle_front">Belum diunggah</div></div><div class="doc-item"><label for="doc-vehicle_side">Foto kendaraan tampak samping</label><input id="doc-vehicle_side" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><div class="doc-state" id="state-vehicle_side">Belum diunggah</div></div></div><div id="documentMessage" class="message"></div><button class="btn" id="uploadDocumentsButton" type="button" style="margin-top:12px">Upload dokumen yang dipilih</button><p class="sub" style="margin-top:9px">Format JPG, PNG, atau WEBP. Maksimal 10 MB per foto. Kamu bisa mengunggah bertahap.</p></div>
   <div class="panel" style="margin-top:18px"><button class="btn secondary" id="signOutButton" type="button">Keluar akun</button></div>
@@ -557,5 +558,57 @@ async function enableDriverNotifications(){
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==btn.dataset.page));if(btn.dataset.page==="inbox")loadDriverNotifications();if(["availableOrders","currentOrders","history"].includes(btn.dataset.page))loadDriverOrders();if(btn.dataset.page==="history"){const now=new Date();driverHistorySelectedDate=driverDateKey(now);driverHistorySelectedMonth=driverHistorySelectedDate.slice(0,7);renderDriverHistory();}window.scrollTo({top:0,behavior:"smooth"})}));
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadApp(session.user);else showAuth("login");db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("appPanel").classList.add("hidden");$("bottomNav").classList.add("hidden");$("authPanel").classList.remove("hidden")}})})();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=20261230-2025",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>console.warn("SW staging:",e)));
+</script>
+
+<style id="jos-driver-demo-order-style">
+#josDriverDemoOrderModal{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,25,18,.68)}
+#josDriverDemoOrderModal.show{display:flex}
+#josDriverDemoOrderModal .demo-card{width:100%;max-width:430px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+#josDriverDemoOrderModal .demo-label{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff4d6;color:#805800;font-size:10px;font-weight:900}
+#josDriverDemoOrderModal h2{font-size:20px;margin:12px 0 5px;color:#183b2b}
+#josDriverDemoOrderModal .demo-detail{margin:14px 0;padding:13px;border:1px solid #dceee3;border-radius:13px;background:#f7fbf8;font-size:13px;line-height:1.7}
+#josDriverDemoOrderModal .demo-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+#josDriverDemoOrderModal .demo-actions button{border:0;border-radius:11px;padding:12px 8px;font-size:13px;font-weight:850}
+#josDriverDemoOrderModal .demo-accept{background:#16834b;color:white}
+#josDriverDemoOrderModal .demo-reject{background:#fff0f0;color:#b52d36}
+#josDriverDemoOrderModal .demo-close{width:100%;margin-top:9px;border:0;background:#eef3ef;color:#385044;border-radius:10px;padding:11px;font-weight:750}
+#josDriverDemoOrderResult{display:none;margin-top:12px;padding:11px;border-radius:10px;background:#e8f7ee;color:#145b35;font-size:12px;font-weight:800}
+</style>
+<div id="josDriverDemoOrderModal" role="dialog" aria-modal="true" aria-labelledby="josDriverDemoOrderTitle">
+ <div class="demo-card">
+  <span class="demo-label">SIMULASI • BUKAN ORDER ASLI</span>
+  <h2 id="josDriverDemoOrderTitle">🔔 Pesanan Driver Baru!</h2>
+  <p class="sub">Ini contoh tampilan pesanan masuk untuk akun Driver.</p>
+  <div class="demo-detail">
+   <b>Layanan:</b> Angkut Barang / Pindahan<br>
+   <b>Kendaraan:</b> Pickup<br>
+   <b>Area jemput:</b> Pondok Pinang, Jakarta Selatan<br>
+   <b>Area tujuan:</b> Ciputat, Tangerang Selatan<br>
+   <b>Muatan:</b> Perabot rumah tangga<br>
+   <b>Catatan:</b> Pastikan kendaraan sesuai dengan muatan.
+  </div>
+  <div id="josDriverDemoOrderResult" aria-live="polite"></div>
+  <div class="demo-actions">
+   <button class="demo-accept" type="button" onclick="josDriverDemoOrderChoice('diterima')">✓ Terima Demo</button>
+   <button class="demo-reject" type="button" onclick="josDriverDemoOrderChoice('ditolak')">✕ Tolak Demo</button>
+  </div>
+  <button class="demo-close" type="button" onclick="josDriverCloseDemoOrder()">Tutup</button>
+ </div>
+</div>
+<script id="jos-driver-demo-order-script">
+function josDriverShowDemoOrder(){
+ const modal=document.getElementById('josDriverDemoOrderModal'),result=document.getElementById('josDriverDemoOrderResult');
+ if(!modal)return;
+ result.style.display='none';result.textContent='';
+ modal.classList.add('show');
+ try{const a=new Audio('https://mitra.jasaorangsuruhan.my.id/jos-order-alert.mp3');a.volume=1;a.preload='auto';a.play().catch(()=>{});}catch(e){}
+}
+function josDriverDemoOrderChoice(choice){
+ const result=document.getElementById('josDriverDemoOrderResult');
+ result.textContent=choice==='diterima'?'✓ Simulasi berhasil: pesanan demo diterima. Tidak ada order atau transaksi yang dibuat.':'✓ Simulasi berhasil: pesanan demo ditolak. Tidak ada order atau transaksi yang dibuat.';
+ result.style.display='block';
+}
+function josDriverCloseDemoOrder(){document.getElementById('josDriverDemoOrderModal')?.classList.remove('show')}
+document.getElementById('josDriverDemoOrderModal')?.addEventListener('click',e=>{if(e.target.id==='josDriverDemoOrderModal')josDriverCloseDemoOrder()});
 </script>
 </body></html>
