@@ -176,7 +176,8 @@ body.jos-mitra-app-active #josSwitchDriver{display:block}
  </div>
 </section>
 <section id="page-orders" class="page hidden"><div class="panel"><div class="section-title" style="display:block!important;visibility:visible!important;opacity:1!important">Pesanan</div><p class="sub" style="display:block!important;visibility:visible!important;opacity:1!important">Pilih dan pantau pesanan yang sudah Anda ambil. Pastikan Anda menjalankan layanan sesuai detail pesanan dan memperbarui status pekerjaan.</p><div id="myOrders"><div class="empty"><div class="emoji">📦</div><b>Memuat pesanan...</b></div></div><button class="btn secondary" style="margin-top:auto" type="button" onclick="loadMyOrders()">↻ Muat ulang</button></div></section>
-<section id="page-account" class="page hidden"><div class="panel"><div class="section-title">Akun mitra</div><div id="accountCard"><p class="sub">Memuat profil...</p></div><button class="btn secondary" style="margin-top:14px" id="mitraAccountSettingsToggle" type="button">⚙️ Pengaturan</button><div id="mitraAccountSettings" class="hidden"><div class="notice" style="margin-top:14px">Untuk pembaruan nama, nomor WhatsApp, email, alamat, atau foto profil, silakan hubungi Admin JOS. Profil mitra tidak dapat diedit langsung dari halaman ini.</div></div><button class="btn danger" style="margin-top:16px" onclick="logout()">Keluar dari akun</button></div></section>
+<section id="page-account" class="page hidden"><div class="panel"><div class="section-title">Akun mitra</div><div id="accountCard"><p class="sub">Memuat profil...</p></div><button class="btn secondary" style="margin-top:14px" id="mitraAccountSettingsToggle" type="button">⚙️ Pengaturan</button>
+<button class="btn" style="margin-top:12px;background:#0b6fba" type="button" onclick="josShowDemoOrder()">🔔 Demo Pesanan Masuk</button><p class="sub" style="margin:7px 0 0">Lihat simulasi pesanan tanpa membuat order sungguhan.</p><div id="mitraAccountSettings" class="hidden"><div class="notice" style="margin-top:14px">Untuk pembaruan nama, nomor WhatsApp, email, alamat, atau foto profil, silakan hubungi Admin JOS. Profil mitra tidak dapat diedit langsung dari halaman ini.</div></div><button class="btn danger" style="margin-top:16px" onclick="logout()">Keluar dari akun</button></div></section>
 </main>
 <nav id="bottomNav" class="tabs hidden"><button class="tab active" data-page="available"><span class="ico">📥</span>Daftar Pesanan</button><button class="tab" data-page="history"><span class="ico">📊</span>Riwayat</button><button class="tab" data-page="orders"><span class="ico">📦</span>Pesanan</button><button class="tab" data-page="account"><span class="ico">👤</span>Akun</button></nav>
 <div class="foot">Jasa Orang Suruhan • JOS<br><a href="https://mitra.jasaorangsuruhan.my.id/ketentuan-mitra.html" style="display:inline-block;margin-top:6px;color:#0878d1;font-weight:800;text-decoration:none;pointer-events:auto">📄 Ketentuan Layanan & Perjanjian JOS</a></div>
@@ -1253,5 +1254,57 @@ if('serviceWorker' in navigator){
  ndb.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>start(s),0);});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&uid)load();});
 })();
+</script>
+
+<style id="jos-demo-order-style">
+#josDemoOrderModal{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,25,18,.68)}
+#josDemoOrderModal.show{display:flex}
+#josDemoOrderModal .demo-card{width:100%;max-width:430px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+#josDemoOrderModal .demo-label{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff4d6;color:#805800;font-size:10px;font-weight:900}
+#josDemoOrderModal h2{font-size:20px;margin:12px 0 5px;color:#183b2b}
+#josDemoOrderModal .demo-detail{margin:14px 0;padding:13px;border:1px solid #dceee3;border-radius:13px;background:#f7fbf8;font-size:13px;line-height:1.7}
+#josDemoOrderModal .demo-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+#josDemoOrderModal .demo-actions button{border:0;border-radius:11px;padding:12px 8px;font-size:13px;font-weight:850}
+#josDemoOrderModal .demo-accept{background:#16834b;color:white}
+#josDemoOrderModal .demo-reject{background:#fff0f0;color:#b52d36}
+#josDemoOrderModal .demo-close{width:100%;margin-top:9px;border:0;background:#eef3ef;color:#385044;border-radius:10px;padding:11px;font-weight:750}
+#josDemoOrderResult{display:none;margin-top:12px;padding:11px;border-radius:10px;background:#e8f7ee;color:#145b35;font-size:12px;font-weight:800}
+</style>
+<div id="josDemoOrderModal" role="dialog" aria-modal="true" aria-labelledby="josDemoOrderTitle">
+ <div class="demo-card">
+  <span class="demo-label">SIMULASI • BUKAN ORDER ASLI</span>
+  <h2 id="josDemoOrderTitle">🔔 Pesanan Baru Masuk!</h2>
+  <p class="sub">Ini contoh tampilan pesanan masuk JOS.</p>
+  <div class="demo-detail">
+   <b>Layanan:</b> Pindahan Rumah<br>
+   <b>Ukuran:</b> Sedang<br>
+   <b>Area jemput:</b> Pondok Pinang, Jakarta Selatan<br>
+   <b>Area tujuan:</b> Ciputat, Tangerang Selatan<br>
+   <b>Jadwal:</b> Hari ini, 10.00 WIB<br>
+   <b>Catatan:</b> Barang rumah tangga, perlu bantuan angkut.
+  </div>
+  <div id="josDemoOrderResult" aria-live="polite"></div>
+  <div class="demo-actions">
+   <button class="demo-accept" type="button" onclick="josDemoOrderChoice('diterima')">✓ Terima Demo</button>
+   <button class="demo-reject" type="button" onclick="josDemoOrderChoice('ditolak')">✕ Tolak Demo</button>
+  </div>
+  <button class="demo-close" type="button" onclick="josCloseDemoOrder()">Tutup</button>
+ </div>
+</div>
+<script id="jos-demo-order-script">
+function josShowDemoOrder(){
+ const modal=document.getElementById('josDemoOrderModal'),result=document.getElementById('josDemoOrderResult');
+ if(!modal)return;
+ result.style.display='none';result.textContent='';
+ modal.classList.add('show');
+ try{if(typeof playNotificationTone==='function')playNotificationTone();else{const a=new Audio('https://mitra.jasaorangsuruhan.my.id/jos-order-alert.mp3');a.volume=1;a.play().catch(()=>{});}}catch(e){}
+}
+function josDemoOrderChoice(choice){
+ const result=document.getElementById('josDemoOrderResult');
+ result.textContent=choice==='diterima'?'✓ Simulasi berhasil: pesanan demo diterima. Tidak ada order atau transaksi yang dibuat.':'✓ Simulasi berhasil: pesanan demo ditolak. Tidak ada order atau transaksi yang dibuat.';
+ result.style.display='block';
+}
+function josCloseDemoOrder(){document.getElementById('josDemoOrderModal')?.classList.remove('show')}
+document.getElementById('josDemoOrderModal')?.addEventListener('click',e=>{if(e.target.id==='josDemoOrderModal')josCloseDemoOrder()});
 </script>
 </body></html>
