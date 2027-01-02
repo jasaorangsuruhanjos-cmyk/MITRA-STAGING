@@ -921,7 +921,7 @@ async function playNotificationTone(){
   try{
     // Nada pesanan baru selalu memakai file JOS produksi terbaru.
     // Pengaturan audio custom lama di perangkat tidak boleh menimpa nada ini.
-    const url='https://mitra.jasaorangsuruhan.my.id/jos-order-alert.mp3?v=20270102';
+    const url='./jos-order-alert.mp3?v=20270102';
     const audio=new Audio(url);
     audio.volume=1.0;
     audio.preload='auto';
